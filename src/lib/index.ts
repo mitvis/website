@@ -1,4 +1,5 @@
 import _ from 'lodash';
+import type { Component } from 'svelte';
 
 import venues from '$lib/data/venues.json';
 import people from '$lib/data/people.json';
@@ -12,18 +13,25 @@ export const seo = {
   desc: missionStatement
 };
 
+export function isVideo(work: Work): work is VideoWork {
+  return work.type === 'video';
+}
+
 export function isMemberAuthor(a: Author): a is MemberAuthor {
 	return !!(a as MemberAuthor).key;
 }
 
-export const sortByDate = (a: any, b: any) => new Date(b.date).getTime() - new Date(a.date).getTime();
+type Dated = { date: string | Date };
+type PubModule = { default: Component; metadata: PublicationFrontmatter };
+
+export const sortByDate = (a: Dated, b: Dated) => new Date(b.date).getTime() - new Date(a.date).getTime();
 
 export function normalizeAwards(award: string | string[] | undefined): string[] | undefined {
   const awards = (Array.isArray(award) ? award : [award]).filter((a): a is string => !!a);
   return awards.length ? awards : undefined;
 }
 
-export function parsePub({default: content, metadata}: {default: any; metadata: PublicationFrontmatter}) {
+export function parsePub({default: content, metadata}: PubModule) {
   const fullTitle = metadata.title;
   const title = fullTitle.split(':');
 
@@ -49,7 +57,7 @@ export async function getPubs(): Promise<Publication[]> {
 	const pubs = await Promise.all(
 		Object.entries(files).map(async ([path, resolver]) => {
       try {
-        const pub = await resolver() as {default: any; metadata: PublicationFrontmatter};
+        const pub = await resolver() as PubModule;
         const slug = path.slice(17, -3);
         const parsed = parsePub(pub);
         return {slug, ...parsed};

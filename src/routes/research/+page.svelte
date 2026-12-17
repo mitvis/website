@@ -8,6 +8,7 @@
   import type { PageProps } from './$types';
   import { goto, pushState } from '$app/navigation';
   import { page } from '$app/state';
+  import { isVideo } from '$lib';
 
   let { data }: PageProps = $props();
 
@@ -76,8 +77,8 @@
     syncHistory();
   }
 
-  function gotoPub(pub: Publication) {
-    if (pub.type === 'video') {
+  function gotoPub(pub: Work) {
+    if (isVideo(pub)) {
       window.location.href = `https://youtu.be/${pub.youtube}`;
     } else {
       goto(`/pubs/${pub.slug}`);
@@ -122,8 +123,8 @@
         id: pub.slug,
         title: pub.title,
         abstract: pub.abstract ?? '',
-        authors: pub.authors.map((author: any) => author.name).join(' '),
-        venue: pub.venue?.full ?? pub.venueKey ?? pub.venue,
+        authors: pub.authors.map((author) => author.name).join(' '),
+        venue: isVideo(pub) ? pub.venue : pub.venue?.full ?? pub.venueKey,
       });
     }
 
@@ -200,7 +201,7 @@
       <div class="p-3 rounded-lg overflow-hidden shadow-sm hover:shadow-md hover:cursor-pointer transition-all duration-200 border-1 {pub.award ? 'bg-violet-50 border-violet-200 hover:bg-violet-100 hover:border-violet-300' : pub.feature ? 'bg-amber-500/10 border-amber-200 hover:bg-amber-400/18 hover:border-amber-300' : 'bg-white border-stone-200/50 hover:bg-stone-100/75 hover:border-stone-300'}">
         {#if pub.thumb !== false || pub.video}
           <div class="-mx-3 -mt-3 mb-2 z-10">
-            {#if pub.type === 'video'}
+            {#if isVideo(pub)}
               <Youtube id={pub.youtube} animations={false} --title-color="transparent" --title-shadow-color="transparent" --play-button="none">
                 {#snippet play_button()}
                   <div class="w-full h-full flex items-center justify-center">
@@ -235,7 +236,7 @@
           </div>
         {/if}
         <div class="group" role="button" tabindex="0" onclick={() => gotoPub(pub)} onkeydown={(e) => e.key === 'Enter' || e.key === ' ' ? gotoPub(pub) : null}>
-          <a href={pub.type === 'video' ? `https://youtu.be/${pub.youtube}` : `/pubs/${pub.slug}`} onclick={(e) => e.stopPropagation()} class="block">
+          <a href={isVideo(pub) ? `https://youtu.be/${pub.youtube}` : `/pubs/${pub.slug}`} onclick={(e) => e.stopPropagation()} class="block">
             <h4 class="text-md font-bold {pub.award ? 'text-violet-800' : 'text-amber-700'}">
               {#if pub.award}
                 <i class="fas fa-award mr-1"></i>
@@ -258,20 +259,20 @@
           </p>
 
           <div class="hidden" contenteditable="true">
-            {#if pub.stub !== false && pub.type !== 'video'}
+            {#if pub.stub !== false && !isVideo(pub)}
               <pub.content />
             {/if}
           </div>
 
           <p class="text-xs text-stone-400 mb-2">
-            {#if pub.type === 'video'}
+            {#if isVideo(pub)}
               {pub.venue}, {new Date(pub.date).toLocaleString('en-US', { month: 'short' })} {pub.year}
             {:else}
               {pub.venue?.short} {pub.year}
             {/if}
           </p>
 
-          {#if pub.type !== 'video'}
+          {#if !isVideo(pub)}
             <p>
               <a href={`/pubs/${pub.slug}.pdf`} onclick={(e) => e.stopPropagation()} data-sveltekit-reload class="text-md text-stone-400 {pub.award ? 'hover:text-violet-800' : 'hover:text-amber-700'} mr-2" aria-label="PDF Paper">
                 <i class="far fa-file-pdf"></i> 

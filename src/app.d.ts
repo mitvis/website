@@ -73,9 +73,7 @@ declare global {
 		key: string;
 		name: string;
 		desc: string;
-		url: string;
 		video_url: string;
-		people: string[];
 	}
 
 	// Publication frontmatter type
@@ -104,7 +102,8 @@ declare global {
 		award?: string | string[]; // Award text (e.g., "Best Paper Award"), or a list of awards
 		stub?: boolean; // Whether this is a stub (default: true)
 		thumb?: boolean; // Whether to show thumbnail (default: true)
-		
+		paywall?: boolean; // Paper is paywalled, even if its venue isn't
+
 		// Media
 		videos?: Videos;
 		
@@ -126,7 +125,22 @@ declare global {
 		authors: (Author & Partial<Member>)[];
 		video?: string; // Video to show on listing
 		award?: string[]; // Normalized list of awards (undefined if none)
+		content: import('svelte').Component; // Rendered markdown body
 	}
+
+	// A video (e.g., a talk) from videos.json, listed alongside publications
+	interface VideoWork extends Partial<Omit<Publication, 'type' | 'venue' | 'authors'>> {
+		type: 'video';
+		youtube: string; // YouTube video ID
+		slug: string;
+		title: string;
+		date: string;
+		year: number;
+		venue: string; // Free-text venue name, not a key to venues.json
+		authors: (MemberAuthor & Partial<Member>)[];
+	}
+
+	type Work = Publication | VideoWork;
 
 	interface Seo {
 		desc: string;
@@ -141,7 +155,7 @@ declare global {
 		[key: string]: Member;
 	}
 
-	interface SlugPageData extends Publication {}
+	type SlugPageData = Publication;
 }
 
 export {};

@@ -20,17 +20,18 @@ export const load: PageLoad = async () => {
     }
   }
 
-  const videos = videosData.map((video: any) => ({
+  const videos: VideoWork[] = videosData.map((video) => ({
     ...video,
     type: 'video',
     slug: video.youtube,
     year: new Date(video.date).getUTCFullYear(),
-    authors: video.authors.map((author: any) => ({
+    authors: video.authors.map((author) => ({
+      key: author.key,
       ...(people as PeopleData)[author.key]
     })),
   }));
 
-  const work = [...pubs, ...videos].sort(sortByDate);
+  const work: Work[] = [...pubs, ...videos].sort(sortByDate);
 
   seo.title = `Our Work | ${siteName}`;
   seo.desc = missionStatement;

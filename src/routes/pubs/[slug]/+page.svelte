@@ -9,7 +9,8 @@
 
   const slug = $derived(page.params.slug);
   let date = new Date(data.date);
-  let html_available = data.doi && (data.venue?.html === true || date >= new Date(data.venue?.html));  
+  const venueHtml = data.venue?.html;
+  let html_available = data.doi && (venueHtml === true || (typeof venueHtml === 'string' && date >= new Date(venueHtml)));
   let displayYear = data.venueKey === 'vis-full' ? data.year + 1 : data.year;
 </script>
 
@@ -29,7 +30,7 @@
     {/if}
   {/if}
 
-  {#each data.authors as author}
+  {#each data.authors as author, i (i)}
     <meta name="citation_author" content={author.name}>
     <meta name="citation_author_institution" content={author.affiliation}>
   {/each}
@@ -56,7 +57,7 @@
 </p>
 
 <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 mb-6">
-  {#each data.authors as author}
+  {#each data.authors as author, i (i)}
     <a href={author.url} class="flex items-center gap-2 group">
       {#if isMemberAuthor(author)}
         <img src={`/imgs/people/${author.key}.jpg`} alt={author.name} class="w-10 h-10 rounded-full shadow-md grayscale group-hover:grayscale-0 transition-all duration-300" />
@@ -96,7 +97,7 @@
       </p>
     </a>
   {/if}
-  {#each data.materials as material}  
+  {#each data.materials as material, i (i)}  
     <a href={material.url} class="bg-amber-100/75 px-4 py-1.5 rounded-md border-1 border-amber-200 hover:border-amber-300 hover:shadow-sm flex items-center gap-2 text-sm text-stone-600 hover:text-amber-700">
       <i class={`fas fa-${material.type} mr-1`}></i> {material.name}
     </a>
