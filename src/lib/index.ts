@@ -18,6 +18,11 @@ export function isMemberAuthor(a: Author): a is MemberAuthor {
 
 export const sortByDate = (a: any, b: any) => new Date(b.date).getTime() - new Date(a.date).getTime();
 
+export function normalizeAwards(award: string | string[] | undefined): string[] | undefined {
+  const awards = (Array.isArray(award) ? award : [award]).filter((a): a is string => !!a);
+  return awards.length ? awards : undefined;
+}
+
 export function parsePub({default: content, metadata}: {default: any; metadata: PublicationFrontmatter}) {
   const fullTitle = metadata.title;
   const title = fullTitle.split(':');
@@ -31,6 +36,7 @@ export function parsePub({default: content, metadata}: {default: any; metadata: 
     year: new Date(metadata.date).getUTCFullYear(),
     venueKey: metadata.venue,
     venue: (venues as VenuesData)[metadata.venue],
+    award: normalizeAwards(metadata.award),
     authors: metadata.authors.map((author) => ({
       ...author,
       ...(isMemberAuthor(author) ? (people as PeopleData)[author.key] : {})

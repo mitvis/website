@@ -101,7 +101,7 @@ declare global {
 		
 		// Display flags
 		feature?: boolean; // Featured publication
-		award?: string; // Award text (e.g., "Best Paper Award")
+		award?: string | string[]; // Award text (e.g., "Best Paper Award"), or a list of awards
 		stub?: boolean; // Whether this is a stub (default: true)
 		thumb?: boolean; // Whether to show thumbnail (default: true)
 		
@@ -116,7 +116,7 @@ declare global {
 	}
 
 	// Processed publication type (after parsing)
-	interface Publication extends Omit<PublicationFrontmatter, 'venue'> {
+	interface Publication extends Omit<PublicationFrontmatter, 'venue' | 'award'> {
 		slug: string;
 		fullTitle: string;
 		subtitle: string;
@@ -125,6 +125,7 @@ declare global {
 		venue: Venue;
 		authors: (Author & Partial<Member>)[];
 		video?: string; // Video to show on listing
+		award?: string[]; // Normalized list of awards (undefined if none)
 	}
 
 	interface Seo {
@@ -140,9 +141,7 @@ declare global {
 		[key: string]: Member;
 	}
 
-	interface SlugPageData extends Publication {
-		seo: Seo
-	}
+	interface SlugPageData extends Publication {}
 }
 
 export {};

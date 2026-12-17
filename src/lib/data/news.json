@@ -1,5 +1,9 @@
 [
-    {
+  {
+    "date": "2026-10-28",
+    "desc": "[Vega-Lite](/pubs/vega-lite/) wins the 10-year [InfoVis ToT Award](https://ieeevis.org/year/2026/info/awards/test-of-time-awards/#infovis)!"
+  },
+  {
     "date": "2026-09-01",
     "desc": "Arvind started his year-long sabbatical with the [ex)situ team](https://ex-situ.lisn.upsaclay.fr) at Inria, France and was awarded an [Inria International Chair](https://www.inria.fr/sites/default/files/2026-06/Titulaires-IIC-UK-2026.pdf)"
   },

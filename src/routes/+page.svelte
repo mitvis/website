@@ -63,7 +63,7 @@
                   <p class="text-xs text-stone-400">
                     {pub.venue?.short} {pub.year}
                     {#if pub.award}
-                    &middot;  <span class="text-violet-800 font-semibold">{pub.award}</span>
+                    &middot;  <span class="text-violet-800 font-semibold">{pub.award.join(' · ')}</span>
                     {/if}
                   </p>
                 </a>

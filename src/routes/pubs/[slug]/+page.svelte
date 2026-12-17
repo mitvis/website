@@ -43,11 +43,11 @@
   {:else}
     {data.venue.full}, {displayYear}
   {/if}
-  {#if data.award}
+  {#each data.award ?? [] as award (award)}
     <span class="ml-2 py-1 px-2 text-xs bg-violet-50 border-1 border-violet-200 text-violet-800 rounded-md">
-      <i class="fas fa-award mr-1"></i> {data.award}
+      <i class="fas fa-award mr-1"></i> {award}
     </span>
-  {/if}
+  {/each}
   {#if data.doi}
     <a href={`https://doi.org/${data.doi}`} class="ml-2 py-1 px-2 text-xs bg-stone-200 border-1 border-stone-400/50 text-stone-500 rounded-md hover:text-stone-600 hover:border-stone-400/75 hover:shadow-sm">
       DOI

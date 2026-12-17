@@ -22,7 +22,9 @@ tags:
   - qualitative methods
 feature: true
 teaser: 'Example visualizations authored with Vega-Lite. From left-to-right: layered line chart combining raw and average values, dual-axis layered bar and line chart, brushing and linking in a scatterplot matrix, layered cross-filtering, and an interactive index chart.'
-award: Best Paper Award
+award: 
+  - Test of Time Award
+  - Best Paper Award
 videos:
   figure:
     vimeo: '177767802'
