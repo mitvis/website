@@ -13,7 +13,7 @@ export const seo = {
   desc: missionStatement
 };
 
-export function isVideo(work: Work): work is VideoWork {
+export function isVideo(work: { type?: string }): work is VideoWork {
   return work.type === 'video';
 }
 
@@ -73,6 +73,12 @@ export async function getPubs(): Promise<Publication[]> {
 };
 
 export async function getThemes(): Promise<Theme[]> {
+  return themes;
+}
+
+// Keep the first theme in place and shuffle the rest. Call this in the browser
+// (e.g., in onMount) so the order changes on every visit, not once per build.
+export function shuffleThemes<T>(themes: T[]): T[] {
   return [themes[0], ..._.shuffle(themes.slice(1))];
 }
 

@@ -1,6 +1,8 @@
 <script lang="ts">
   import _ from 'lodash';
+  import { onMount } from 'svelte';
   import type { PageProps } from './$types';
+  import { shuffleThemes } from '$lib';
 
   let { data }: PageProps = $props();
 
@@ -11,13 +13,33 @@
     lastname: person.name.split(' ')[1]
   }));
 
-  const members = _.shuffle(people.filter((person) => person.alumni !== true));
+  const isResearchAlum = (person: (typeof people)[number]) =>
+    person.title.includes('PhD') || person.title.includes('Postdoc') || person.title.includes('Scientist');
+  const researchAlumni = people.filter((person) => person.alumni === true && isResearchAlum(person));
+  const otherAlumni = people.filter((person) => person.alumni === true && !isResearchAlum(person));
 
-  const alumni = [
-    ..._.shuffle(people.filter((person) => person.alumni === true && (person.title.includes('PhD') || person.title.includes('Postdoc') || person.title.includes('Scientist')))),
-    ..._.shuffle(people.filter((person) => person.alumni === true && !(person.title.includes('PhD') || person.title.includes('Postdoc') || person.title.includes('Scientist')))),
-  ];
+  // The prerendered HTML uses a fixed order, so hydration matches it exactly.
+  // Shuffle in the browser after mount, then fade in, so each visit gets a fresh
+  // order without the content visibly re-sorting.
+  let themes = $state(data.themes);
+  let members = $state(people.filter((person) => person.alumni !== true));
+  let alumni = $state([...researchAlumni, ...otherAlumni]);
+  let shuffled = $state(false);
+
+  onMount(() => {
+    themes = shuffleThemes(themes);
+    members = _.shuffle(members);
+    alumni = [..._.shuffle(researchAlumni), ..._.shuffle(otherAlumni)];
+    shuffled = true;
+  });
+
+  const fade = $derived(`transition-opacity duration-300 ${shuffled ? 'opacity-100' : 'opacity-0'}`);
 </script>
+
+<svelte:head>
+  <!-- Without JavaScript nothing gets shuffled, so show the fixed order -->
+  <noscript><style>.shuffle-fade { opacity: 1 !important; }</style></noscript>
+</svelte:head>
 
 <p class="text-xl mb-2 text-stone-700">
   We use visualization as a petri dish to study <strong>intelligence augmentation</strong>: how can computation help amplify our cognition and creativity, while respecting our agency?
@@ -27,7 +49,8 @@
   <div class="w-full md:w-4/5 md:mr-7">
     <h2 class="text-xl font-black uppercase text-amber-600 mb-2 mt-4">Research Themes</h2>
 
-    {#each data.themes as theme}
+    <div class="shuffle-fade {fade}">
+    {#each themes as theme (theme.key)}
       <div class="flex gap-4 bg-amber-500/10 border-1 border-amber-200 rounded-lg mb-7 p-4">
 
         <div class="w-1/2">
@@ -75,6 +98,7 @@
         </div>
       </div>
     {/each}
+    </div>
   </div>
 
   <div class="w-full md:w-1/5">
@@ -96,8 +120,8 @@
     <div class="sticky top-17">
       <h2 class="text-xl font-black uppercase text-lime-600 mb-2 mt-4">People</h2>
 
-    <div class="grid grid-cols-5 md:grid-cols-3 gap-0.5 w-full">
-      {#each members as person}
+    <div class="shuffle-fade {fade} grid grid-cols-5 md:grid-cols-3 gap-0.5 w-full">
+      {#each members as person (person.kerberos)}
         <a href={person.url} class="group relative">
           <img src={`/imgs/people/${person.kerberos}.jpg`} alt={person.name} class="rounded-xl opacity-80 group-hover:opacity-100 group-hover:shadow-sm" />
           <p class="absolute left-1 bottom-0.5 xl:bottom-1 text-xs xl:text-base leading-none xl:leading-[0.9] font-black text-white group-hover:text-lime-300 text-shadow-lg/50 group-hover:text-shadow-lg/100">
@@ -111,8 +135,8 @@
     <h3 class="text-sm font-bold text-lime-600 mb-2 mt-4">Alumni</h3>
 
     <div class="h-[300px] relative">
-      <div class="absolute inset-0 h-[300px] overflow-y-auto grid grid-cols-2 md:grid-cols-1 gap-0.5">
-        {#each alumni as person}
+      <div class="shuffle-fade {fade} absolute inset-0 h-[300px] overflow-y-auto grid grid-cols-2 md:grid-cols-1 gap-0.5">
+        {#each alumni as person (person.kerberos)}
           <a href={person.url} class="flex items-center mb-2 group bg-lime-50 border-1 border-lime-200 hover:border-lime-300 rounded-xl hover:shadow-sm px-2 py-1">
             <img src={`/imgs/people/${person.kerberos}.jpg`} alt={person.name} loading="lazy"
               class="w-1/6 rounded-xl object-scale-down mr-2 opacity-80 group-hover:opacity-100" />

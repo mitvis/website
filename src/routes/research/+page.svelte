@@ -8,7 +8,7 @@
   import type { PageProps } from './$types';
   import { goto, pushState } from '$app/navigation';
   import { page } from '$app/state';
-  import { isVideo } from '$lib';
+  import { isVideo, shuffleThemes } from '$lib';
 
   let { data }: PageProps = $props();
 
@@ -77,7 +77,11 @@
     syncHistory();
   }
 
-  function gotoPub(pub: Work) {
+  // Shuffled on mount (not at build time) so the order changes on every visit
+  let themes = $state(data.themes);
+  let shuffled = $state(false);
+
+  function gotoPub(pub: (typeof data.work)[number]) {
     if (isVideo(pub)) {
       window.location.href = `https://youtu.be/${pub.youtube}`;
     } else {
@@ -118,6 +122,9 @@
   });
 
   onMount(() => {
+    themes = shuffleThemes(themes);
+    shuffled = true;
+
     for (const pub of data.work) {
       index.add({
         id: pub.slug,
@@ -144,6 +151,11 @@
   });
 </script>
 
+<svelte:head>
+  <!-- Without JavaScript nothing gets shuffled, so show the fixed order -->
+  <noscript><style>.shuffle-fade { opacity: 1 !important; }</style></noscript>
+</svelte:head>
+
 <div class="block md:flex gap-2 border-b border-stone-200 pb-3 -mb-3">
   <div class="w-full md:w-1/3 pr-5">
     <h3 class="text-2xl font-black text-stone-700">Our Work</h3>
@@ -165,13 +177,15 @@
     <div class="w-1/2">
       <h4 class="text-sm font-bold text-stone-700 mb-1">Themes</h4>
 
-      {#each data.themes as theme (theme.key)}
+      <div class="transition-opacity duration-300 {shuffled ? 'opacity-100' : 'opacity-0'} shuffle-fade">
+      {#each themes as theme (theme.key)}
         <button onclick={() => toggleFilter('themes', theme.key)} 
           class="block w-auto text-xs text-stone-700 text-left cursor-pointer rounded-xl border-1 {filters.themes.includes(theme.key) ? 'bg-lime-100 border-lime-600/50' : 'bg-white border-stone-200'} hover:bg-stone-200/75 hover:border-stone-300 px-2 py-1 mr-2 mb-1 transition-all duration-200">
           {theme.name} 
           <span class="text-stone-400">({counts[theme.key]})</span>
         </button>
       {/each}
+      </div>
     </div>
 
     <div class="w-1/2">
@@ -191,7 +205,10 @@
 {#each years as year (year)}
   <h3 class="text-xl font-black text-stone-700 mb-4 mt-10">{year}</h3>
 
+  <!-- Masonry measures its width in the browser; until then, assume a typical
+       desktop width (4 columns) so the prerendered layout doesn't start as 1 column -->
   <Masonry 
+    masonryWidth={1200}
     minColWidth={250}
     maxColWidth={300}
     gap={30}
@@ -258,11 +275,6 @@
             {/each}
           </p>
 
-          <div class="hidden" contenteditable="true">
-            {#if pub.stub !== false && !isVideo(pub)}
-              <pub.content />
-            {/if}
-          </div>
 
           <p class="text-xs text-stone-400 mb-2">
             {#if isVideo(pub)}

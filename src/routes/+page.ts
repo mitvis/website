@@ -1,29 +1,16 @@
 import type { PageLoad } from './$types';
-import { compile } from 'mdsvex';
+import { missionStatement, seo, siteName } from '$lib';
 
-import news from '$lib/data/news.json';
-import people from '$lib/data/people.json';
-import { getThemesWithPubs, missionStatement, seo, siteName } from '$lib';
-
-export const load: PageLoad = async () => {
-  const themes = await getThemesWithPubs();
-
+// Data comes from +page.server.ts; this only sets the page's SEO metadata,
+// which also needs to happen on client-side navigation.
+export const load: PageLoad = async ({ data }) => {
   seo.title = siteName;
   seo.desc = missionStatement;
 
   return {
+    ...data,
     seo: {
       desc: missionStatement
-    },
-    news: await Promise.all(news.slice(0, 10).map(async (item) => ({
-      date: item.date,
-      desc: (await compile(item.desc))?.code || item.desc
-    }))),
-    themes: await Promise.all(themes.map(async (theme) => ({
-      ...theme,
-      pubs: theme.pubs.slice(0, 5),
-      desc: (await compile(theme.desc))?.code || theme.desc,
-    }))),
-    people
+    }
   };
 };
