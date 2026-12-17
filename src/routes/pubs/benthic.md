@@ -10,6 +10,7 @@ authors:
   - key: arvindsatya
 venue: assets
 date: 2025-10-26
+doi: 10.1145/3663547.3746342
 # doi: 10.1111/cgf.12903
 themes:
   - accessibility

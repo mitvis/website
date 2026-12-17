@@ -5,6 +5,7 @@ authors:
   - key: arvindsatya
 venue: vis-full
 date: 2025-11-03
+doi: 10.1109/TVCG.2025.3634250
 # doi: 10.1111/cgf.12903
 themes:
   - tools
