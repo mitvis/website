@@ -24,26 +24,30 @@
   });
 </script>
 
-<div id="header" class="sticky h-20 md:h-14 top-0 bg-white border-b-1 border-stone-300 pb-2 mb-4 z-10 flex justify-between items-center transition-all duration-300">
-  <a href="/" id="wordmark" class="flex items-center gap-2">
-    <div id="logo" class="hover:opacity-80 transition-all duration-300 {isScrolled ? '-mt-1 -mb-2 mr-2' : '-mt-5 -mb-5 mr-3'}">
-      <Logo size={isScrolled ? 45 : 75} />
-    </div>
-
-    <h1 class="font-black text-zinc-800 mt-3 hover:text-amber-700 transition-all duration-300 {isScrolled ? 'text-xl' : 'text-xl md:text-3xl'}">
-      {#if path === '/'}
-        <span class="hidden md:inline">Hi, we're the&nbsp;</span>MIT Visualization Group<span class="hidden md:inline">!</span>
-      {:else}
-        MIT Visualization Group
-      {/if}
-    </h1>
+<div id="header" class="sticky top-0 bg-white border-b-1 border-stone-300 mb-4 h-20 pb-2 {isScrolled ? 'md:h-11 md:pb-1' : 'md:h-16 md:pt-2'} z-10 flex items-center gap-2 transition-all duration-300">
+  <a href="/" id="logo" aria-hidden="true" tabindex="-1" class="shrink-0 w-[clamp(54px,17.5vw,70px)] -mt-5 -mb-5 mr-2 hover:opacity-80 transition-all duration-300 {isScrolled ? 'md:w-[45px] md:-mt-3 md:-mb-2 md:mr-2' : 'md:w-[75px] md:mr-3'}">
+    <Logo size={isScrolled ? 45 : 75} />
   </a>
 
-  <nav class="w-1/10 md:w-auto text-zinc-700 transition-all duration-300 {isScrolled ? 'md:mt-3' : 'md:mt-5'}">
-    <a href="/" class={path === '/' ? current : 'hover:text-zinc-400'}>Home</a>
-    <span class="hidden md:inline">&middot;</span>
-    <a href="/research" class={onWork ? '' : 'hover:text-zinc-400'}>
-      <span class={onWork ? current : ''}>Papers</span><span class="hidden md:inline {onWork && !papersOnly ? current : ''}">&nbsp;+ Talks</span>
+  <!-- On mobile the nav sits in a row under the heading; on desktop, at the far right.
+       The mobile logo and heading scale with the viewport to fill the row without wrapping. -->
+  <div class="flex-1 flex flex-col md:flex-row md:justify-between md:items-center">
+    <a href="/" id="wordmark">
+      <h1 class="font-black text-zinc-800 hover:text-amber-700 transition-all duration-300 text-[length:clamp(1rem,calc(6.68vw_-_4.3px),1.5rem)] {isScrolled ? 'md:mt-1 md:text-xl' : 'md:mt-3 md:text-3xl'}">
+        {#if path === '/'}
+          <span class="hidden md:inline">Hi, we're the&nbsp;</span>MIT Visualization Group<span class="hidden md:inline">!</span>
+        {:else}
+          MIT Visualization Group
+        {/if}
+      </h1>
     </a>
-  </nav>
+
+    <nav class="text-zinc-700 transition-all duration-300 {isScrolled ? 'md:mt-1' : 'md:mt-5'}">
+      <a href="/" class={path === '/' ? current : 'hover:text-zinc-400'}>Home</a>
+      <span>&middot;</span>
+      <a href="/research" class={onWork ? '' : 'hover:text-zinc-400'}>
+        <span class={onWork ? current : ''}>Papers</span><span class={onWork && !papersOnly ? current : ''}>&nbsp;+ Talks</span>
+      </a>
+    </nav>
+  </div>
 </div>
