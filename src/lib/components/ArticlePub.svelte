@@ -2,10 +2,12 @@
   import { onMount } from 'svelte';
   import PubVideo from '$lib/components/PubVideo.svelte';
   import Bibtex from '$lib/components/Bibtex.svelte';
+  import TableOfContents from '$lib/components/TableOfContents.svelte';
   import { seo, siteName } from '$lib';
   let { data, displayYear, slug } = $props();
 
   let abstract: string;
+  let article: HTMLElement | undefined = $state();
 
   onMount(() => {
     const el = document.querySelector('p#abstract') || document.querySelector('section#abstract > p');
@@ -14,7 +16,7 @@
 </script>
 
 <div class="md:flex gap-10">
-  <div class="w-full md:w-3/4 prose prose-stone-700 prose-headings:mt-6 prose-headings:mb-2 prose-headings:font-bold prose-a:text-amber-700 prose-a:hover:text-amber-600 prose-a:font-normal prose-a:no-underline prose-a:hover:underline prose-blockquote:font-normal prose-blockquote:text-stone-700 prose-code:font-normal prose-code:bg-gray-200 prose-code:p-1 prose-code:rounded-sm">
+  <div bind:this={article} class="w-full md:w-3/4 prose prose-stone-700 prose-headings:mt-6 prose-headings:mb-2 prose-headings:font-bold prose-a:text-amber-700 prose-a:hover:text-amber-600 prose-a:font-normal prose-a:no-underline prose-a:hover:underline prose-blockquote:font-normal prose-blockquote:text-stone-700 prose-code:font-normal prose-code:bg-gray-200 prose-code:p-1 prose-code:rounded-sm">
     <data.content />
   </div>
 
@@ -31,5 +33,7 @@
     {/if}
 
     <Bibtex pub={data} slug={slug} displayYear={displayYear} />
+
+    <TableOfContents container={article} />
   </div>
 </div>
