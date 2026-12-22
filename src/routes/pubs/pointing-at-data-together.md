@@ -29,34 +29,7 @@ These findings suggest a reframing of accessibility in visualization as effectiv
 
 **Index terms:** accessibility, data visualization, multimodal data representation, collaborative analytics, contextual inquiry.
 
-<nav aria-label="Table of contents">
-
-## Contents
-
-1. [Introduction](#sec-intro)
-2. [Related Work](#sec-related-work)
-    1. [Collaborative Data Analysis and Visualization](#sec-collab-analysis)
-    2. [Multi-Modal Data Representations](#sec-multimodal-representations)
-    3. [Collaboration and Interdependence in Accessibility and Disability](#sec-collab-access)
-    4. [Multi-modal Participation in Linguistic Anthropology](#sec-ling-anth)
-3. [Methods](#sec-methods)
-    1. [Method: Contextual Inquiry](#sec-contextual-inquiry)
-    2. [Research Setting: Bower Lab](#sec-bower-lab)
-    3. [Data Analysis and Interpretation](#sec-data-analysis)
-4. [Contextual Inquiry Results: Establishing Common Ground in Blind/Sighted Collaboration](#sec-results)
-    1. [Tactile Map: Shared Affordances for the Functions of Language](#sec-tactile-map)
-    2. [Co-op Computer Use: Participation Cues for Screen Reader Users](#sec-coop-computer)
-    3. [Interdependence and Access Intimacy in Practice](#sec-interdependence)
-5. [Discussion](#sec-discussion)
-    1. [Synthesis: Key Insights on Mixed-Ability Common Grounding](#sec-synthesis)
-    2. [Future Work: Designing Multi-Modal Affordances for Common Ground](#sec-future-work)
-    3. [Reframing Access as Effective Bidirectional Communication](#sec-access-bidirectional)
-6. [Acknowledgments](#sec-acknowledgments)
-7. [References](#sec-references)
-
-</nav>
-
-<h2 id="sec-intro">1 Introduction</h2>
+<h2 id="sec-intro"><span class="ltx_tag ltx_tag_section">1 </span>Introduction</h2>
 
 When data analysts collaborate to make sense of data, a central challenge is supporting *common ground*: the shared understanding between participants that enables them to refer to the same things, direct each other's attention, and build on each other's interpretations [[17]](#ref-17), [[9]](#ref-9).
 Establishing common ground depends heavily on shared reference and *deixis* — the ability to point to and direct attention toward entities in a shared context [[19]](#ref-19).
@@ -105,11 +78,11 @@ There is no comparably effortless channel in the other direction.
 To learn where a sighted collaborator is looking, the blind analyst must rely on costlier, deliberate acts — i.e., asking, or waiting to be told.
 This suggests a promising direction for future research, in which designers support common ground through affordances that multi-modally supply ambient information about collaborator state, especially in the modalities that currently lack such affordances.
 
-<h2 id="sec-related-work">2 Related Work</h2>
+<h2 id="sec-related-work"><span class="ltx_tag ltx_tag_section">2 </span>Related Work</h2>
 
 Our work is informed by interdisciplinary research threads across collaborative analytics, accessible multi-modal data representations, disability studies, and linguistic anthropology. In this section, we situate our contributions within this prior work, and describe the conceptual background we are drawing from in disability studies and linguistic anthropology.
 
-<h3 id="sec-collab-analysis">2.1 Collaborative Data Analysis and Visualization</h3>
+<h3 id="sec-collab-analysis"><span class="ltx_tag ltx_tag_subsection">2.1 </span>Collaborative Data Analysis and Visualization</h3>
 
 Research on collaborative visualization has studied visualizations as shared communicative artifacts [[38]](#ref-38).
 Researchers have drawn distinctions between co-located and distributed settings, identified design dimensions such as synchronous vs asynchronous interaction [[21]](#ref-21).
@@ -120,7 +93,7 @@ While this body of work richly characterizes collaborative visualization among s
 Our work extends these conversations by examining how common ground, deixis, and collaborative sensemaking function when collaborators work across different sensory modalities.
 Specifically, we examine the case of blind and sighted analysts collaborating using visual and tactile representations of the same data.
 
-<h3 id="sec-multimodal-representations">2.2 Multi-Modal Data Representations</h3>
+<h3 id="sec-multimodal-representations"><span class="ltx_tag ltx_tag_subsection">2.2 </span>Multi-Modal Data Representations</h3>
 
 Accessibility researchers have developed a range of systems that represent data through non-visual modalities, including structured textual description [[4]](#ref-4), [[13]](#ref-13), [[28]](#ref-28), [[42]](#ref-42), sonification [[26]](#ref-26), and tactile graphics [[7]](#ref-7). Multi-modal systems such as Chart Reader [[36]](#ref-36) and MAIDR [[35]](#ref-35) combine multiple modalities into a single reading interface. Across this body of work, however, multi-modal representations are predominantly designed and evaluated in terms of individual comprehension: whether a single BLV reader can independently extract information equivalent to that of a visualization.
 
@@ -130,7 +103,7 @@ Participants in Umwelt's evaluation envisioned using these affordances to presen
 
 Our work complements this design-led approach with an empirical account of how common ground is accomplished in a working mixed-ability team. Our observations affirm some of Umwelt's design intuitions — in particular, the value of continuous, passively produced evidence of a collaborator's attention. But they also surface communicative functions that synchronized state alone does not capture, including metalingual work to verify understanding across modalities and phatic signaling of ongoing engagement, as well as an asymmetry in which information supporting common grounding flows more readily from blind to sighted collaborators ([Section 4.1](#sec-tactile-map)).
 
-<h3 id="sec-collab-access">2.3 Collaboration and Interdependence in Accessibility and Disability</h3>
+<h3 id="sec-collab-access"><span class="ltx_tag ltx_tag_subsection">2.3 </span>Collaboration and Interdependence in Accessibility and Disability</h3>
 
 Accessibility research in HCI has increasingly moved beyond individual-focused accommodation to examine how access is negotiated in social and collaborative contexts. A recurring finding is that access in mixed-ability settings depends on ongoing, often-invisible coordination work. Branham and Kane, studying blind employees in sighted workplaces, found that blind and sighted coworkers actively negotiate shared practices, and blind workers perform substantial behind-the-scenes labor to make collaboration run smoothly — labor that went largely unrecognized by their sighted colleagues [[5]](#ref-5).
 Subsequent work has examined the specific strategies mixed-visual-ability teams use to share information, such as managing the transformations a document undergoes as it moves between visual and non-visual representations [[39]](#ref-39), and the collaboration tools teams adopt for videoconferencing and project management [[1]](#ref-1).
@@ -141,16 +114,16 @@ This empirical pattern is given theoretical grounding in disability studies. Whe
 
 Our work brings these relational concepts to bear on collaborative data analysis. Concretely, we use interdependence and access intimacy to interpret collaboration in a mixed-ability lab ([Section 4.3](#sec-interdependence)). Our contextual inquiry argues that the team's data analysis depends on jointly produced access and that the lab has restructured its labor and roles to sustain that interdependence over time. In doing so we connect a body of work in disability studies to the everyday processes by which blind and sighted analysts establish common ground.
 
-<h3 id="sec-ling-anth">2.4 Multi-modal Participation in Linguistic Anthropology</h3>
+<h3 id="sec-ling-anth"><span class="ltx_tag ltx_tag_subsection">2.4 </span>Multi-modal Participation in Linguistic Anthropology</h3>
 
 Establishing common ground is fundamentally a communicative problem. Linguistic anthropology — which studies how people communicate by combining speech, gesture, touch, and other modalities — offers us two frameworks for understanding multi-modal communication that operate at complementary levels of analysis.
 Jakobson's functions of language [[34]](#ref-34) is a taxonomy of the distinct kinds of work an utterance can do — referring to things, checking mutual understanding, maintaining a conversation, and more. Crucially, Jakobson defines these functions without assuming a specific modality, which lets us ask how each is accomplished across speech, touch, and vision. Keating and Sunakawa's participation cues [[25]](#ref-25), developed to explain how people coordinate joint action when their interaction spans physical co-presence and a shared digital world, gives us a complementary interaction-level vocabulary for how collaborators hand off control and direct one another's attention moment to moment. In our analysis, Jakobson identifies what mixed-ability grounding requires, and participation cues describe how a blind and sighted analyst accomplish it in practice.
 
-<h2 id="sec-methods">3 Methods</h2>
+<h2 id="sec-methods"><span class="ltx_tag ltx_tag_section">3 </span>Methods</h2>
 
 In this section, we introduce the goals of our contextual inquiry method, explain how we engaged our participants, and discuss why our field site is particularly suited for studying collaborative data analysis on mixed-ability teams.
 
-<h3 id="sec-contextual-inquiry">3.1 Method: Contextual Inquiry</h3>
+<h3 id="sec-contextual-inquiry"><span class="ltx_tag ltx_tag_subsection">3.1 </span>Method: Contextual Inquiry</h3>
 
 To understand how teams that include both blind and sighted people collaborate on data analysis, we conducted a contextual inquiry with an oceanography lab led by a blind principal investigator.
 Contextual inquiry is a field research method in HCI where researchers observe and interview participants in their actual work environment as they perform real tasks [[24]](#ref-24).
@@ -162,7 +135,7 @@ This means that our qualitative results are not claiming to be representative of
 This research was reviewed by MIT COUHES, the university's institutional review board, and received an Exempt Determination (#6371).
 We were approved to request consent from participants to reference them by name. Although qualitative research norms favor hiding identities with pseudonyms, accessibility researchers practicing citational justice have argued that doing so without intentionality can erase the contributions of disabled people from research [[41]](#ref-41). Because our project involves deep engagement with a small group of people with unique accessibility expertise, we felt it was important to publicly credit them. We asked all participants for consent and preferences about how they would like to be referenced, and have followed those preferences in this paper.
 
-<h3 id="sec-bower-lab">3.2 Research Setting: Bower Lab</h3>
+<h3 id="sec-bower-lab"><span class="ltx_tag ltx_tag_subsection">3.2 </span>Research Setting: Bower Lab</h3>
 
 We chose Bower Lab as the field site of our contextual inquiry because they are an established mixed-ability team conducting scientific data analysis using multi-modal data representations, exemplifying the type of collaboration we seek to understand.
 The lab is led by Dr. Amy Bower, a Senior Scientist in Physical Oceanography.
@@ -184,7 +157,7 @@ Because the Bower Lab actively reflect on and share their approach to access wit
 
 Because Bower Lab represents an unusually experienced practice, our findings characterize what mixed-ability collaborative analysis can look like under favorable conditions. We treat the lab as an exemplary case whose practices surface communicative functions and design opportunities that may be less apparent in other settings.
 
-<h3 id="sec-data-analysis">3.3 Data Analysis and Interpretation</h3>
+<h3 id="sec-data-analysis"><span class="ltx_tag ltx_tag_subsection">3.3 </span>Data Analysis and Interpretation</h3>
 
 We conducted our contextual inquiry with the Bower Lab at Woods Hole Oceanographic Institution.
 Author Zong spent 2 full days on-site at the lab's offices in Woods Hole, Massachusetts.
@@ -200,21 +173,21 @@ Consistent with contextual inquiry's emphasis on collaborative interpretation [[
 
 Because data collection and analysis were conducted by a single researcher, we note our approach to validity. In the interpretivist tradition this study draws on, validity comes from being transparent about our process and showing how our interpretations are grounded in fieldwork, rather than from measures like inter-coder agreement [[11]](#ref-11), [[27]](#ref-27). We accordingly rely on multiple data sources and on participant involvement in interpretation. We also note Zong's position relative to the field site: Zong has a research background in accessible data visualization and an existing relationship with the lab. Bower participated in a user study for a previous system [[43]](#ref-43) and has provided feedback on prior research. This familiarity aided rapport and access during the site visit, while also shaping the inquiry's orientation toward data representations as objects of analysis.
 
-<h2 id="sec-results">4 Contextual Inquiry Results: Establishing Common Ground in Blind/Sighted Collaboration</h2>
+<h2 id="sec-results"><span class="ltx_tag ltx_tag_section">4 </span>Contextual Inquiry Results: Establishing Common Ground in Blind/Sighted Collaboration</h2>
 
 In this section, we present qualitative findings from our contextual inquiry.
 In [Section 4.1](#sec-tactile-map), we focus on the mixed-ability team's use of tactile data representations, arguing that multi-modal representations provide shared affordances supporting fundamental linguistic functions required for common grounding.
 In [Section 4.2](#sec-coop-computer), we turn to observations around co-operative computer use scenarios, where Bower and sighted collaborators managed control flow and joint attention while taking turns navigating a shared digital workspace.
 Finally, in [Section 4.3](#sec-interdependence), we discuss how Bower Lab instantiates disability scholars' concepts of interdependence and access intimacy in practice.
 
-<h3 id="sec-tactile-map">4.1 Tactile Map: Shared Affordances for the Functions of Language</h3>
+<h3 id="sec-tactile-map"><span class="ltx_tag ltx_tag_subsection">4.1 </span>Tactile Map: Shared Affordances for the Functions of Language</h3>
 
 In the majority of our observation sessions, Bower and collaborators used tactile representations to aid their discussions.
 These included a 3D printed tactile map of a region of the ocean floor that much of their work focuses on, as well as embossed tactile charts of figure prototypes from draft research publications.
 In this section, we first describe how tactile representations provide affordances for communication functions that are typically assumed to be verbal.
 Then, we explain how these affordances play a crucial role in multi-modal common grounding.
 
-<h4 id="sec-tactile-functions">4.1.1 Tactile representations provide non-verbal affordances for the Functions of Language</h4>
+<h4 id="sec-tactile-functions"><span class="ltx_tag ltx_tag_subsubsection">4.1.1 </span>Tactile representations provide non-verbal affordances for the Functions of Language</h4>
 
 In our observations, tactile representations enabled communicative functions that are often assumed to be primarily verbal.
 We observed evidence for three of Jakobson's functions of language that we expect to be most relevant to data analysis: the *referential*, *metalingual*, and *phatic* functions.
@@ -257,7 +230,7 @@ Bower's sustained contact with the map is a phatic signal, because the hands' pr
 
 The phatic signal here is interesting because it is an ambient action that is legible to collaborators without needing to directly address them or interrupt the flow of discussion. As we discuss in [Section 4.1.2](#sec-tactile-map-multimodality), this property of conveying information to a collaborator without a dedicated communicative act is important to what makes the tactile map effective as communication infrastructure, and it is something that future design work can take inspiration from.
 
-<h4 id="sec-tactile-map-multimodality">4.1.2 Multi-modality creates new sources of evidence during common grounding, but asymmetrically</h4>
+<h4 id="sec-tactile-map-multimodality"><span class="ltx_tag ltx_tag_subsubsection">4.1.2 </span>Multi-modality creates new sources of evidence during common grounding, but asymmetrically</h4>
 
 Adding a tactile representation for the blind analyst makes establishing common ground easier by introducing a visual way for the sighted analyst to understand the blind analyst's tactile reading process.
 
@@ -313,7 +286,7 @@ But because it was invisible to Bower, it did no grounding work.
 Furey would still need an additional verbal follow-up to convey her understanding to Bower.
 This could suggest potential future design directions around making a collaborator's visual pointing tactually accessible in a continuous, passive way. We discuss this idea further as a design opportunity in [Section 5.2](#sec-future-work).
 
-<h4 id="sec-tactile-shift">4.1.3 Aligning understanding across modalities shifts discussion toward analysis and design</h4>
+<h4 id="sec-tactile-shift"><span class="ltx_tag ltx_tag_subsubsection">4.1.3 </span>Aligning understanding across modalities shifts discussion toward analysis and design</h4>
 
 As analysts successfully align their understanding across modalities, the focus on their conversation shifts from describing representations to discussing the underlying data and science.
 In the exchanges above, much of the early work went into matching what one analyst saw against what the other felt. As common ground accumulated, that work receded and the analysts were freed to focus on more substantive discussions.
@@ -328,7 +301,7 @@ Bower also took part in design decisions about the figures themselves. When Exle
 
 These observations have implications for how the visualization community defines success for accessible design. Once the blind analyst can successfully read the chart, this opens up opportunities for the analyst can fully participate as an analytical and design partner — reasoning about phenomena the figure doesn't show, and helping decide how findings are presented. In other words, the right success metric for an accessible representation is not equivalent information access in isolation, but whether it lets a blind analyst participate in the parts of analysis that happen after and around reading. This reframes accessibility from a property of a single artifact to a property of a collaboration.
 
-<h4 id="sec-tactile-challenges">4.1.4 Charts commonly used by oceanographers pose challenges for tactile design</h4>
+<h4 id="sec-tactile-challenges"><span class="ltx_tag ltx_tag_subsubsection">4.1.4 </span>Charts commonly used by oceanographers pose challenges for tactile design</h4>
 
 The Bower Lab has deep experience producing tactile representations, but some charts common in oceanography resist tactile translation entirely. Their workflow is well-developed — for 3D maps, they use MATLAB to generate STL files for printing and keep track of what smoothing parameter produces the best result.
 For 2D charts, Pinckney generates plots in MATLAB and then exports them to Illustrator to adjust lines manually.
@@ -347,7 +320,7 @@ Unfortunately, visualization practice leans heavily on layering, which suggests 
 Simply directly replicating the visual appearance of a chart in tactile form will often not be enough.
 This is why the lab is excited about spatial audiotactile interfaces, which separate the data layer from the wayfinding layer by moving data into the auditory channel and reserving the tactile surface for spatial structure. More broadly, it suggests that porting a visualization to touch is less about faithful reproduction than about deciding what information is well-suited to tactile representation or not.
 
-<h3 id="sec-coop-computer">4.2 Co-op Computer Use: Participation Cues for Screen Reader Users</h3>
+<h3 id="sec-coop-computer"><span class="ltx_tag ltx_tag_subsection">4.2 </span>Co-op Computer Use: Participation Cues for Screen Reader Users</h3>
 
 When sessions involved shared documents, such as draft research papers containing figures discussed in [Section 4.1](#sec-tactile-map), Bower and collaborators engaged in co-operative computer use.
 They took turns using the input devices and used the cursor to direct both collaborators' joint attention.
@@ -371,7 +344,7 @@ In this section, we first describe how mixed-ability collaborators use participa
 Then, we discuss the role of the cursor, shared between the mouse and screen reader, in directing joint attention and resolving deictic references.
 Finally, we discuss how the screen reader plays a role in collaboration akin to a conversational participant.
 
-<h4 id="sec-participation-cues">4.2.1 Collaborators use participation cues to transfer control</h4>
+<h4 id="sec-participation-cues"><span class="ltx_tag ltx_tag_subsubsection">4.2.1 </span>Collaborators use participation cues to transfer control</h4>
 
 When Bower and her collaborators reviewed documents together on the computer, they traded off who was operating the computer situationally, based both on who was presenting and on accessibility considerations.
 As a result, it was important for them to explicitly designate who was currently operating the computer, since a lack of clarity would cause clashing inputs.
@@ -397,7 +370,7 @@ Fully sighted collaborators would simply reach for the mouse, but here verbal cu
 Second, Bower and Furey use metaphors like "steering wheel" that frame the computer as a vehicle with a single driver, reinforcing a turn-taking model with unambiguous handoffs.
 Future research could explore design opportunities for structured, perceivable signals of who holds control, potentially drawing on something like the steering wheel metaphor.
 
-<h4 id="sec-cursor">4.2.2 A shared mouse/screen reader cursor helps direct attention and resolve deictics</h4>
+<h4 id="sec-cursor"><span class="ltx_tag ltx_tag_subsubsection">4.2.2 </span>A shared mouse/screen reader cursor helps direct attention and resolve deictics</h4>
 
 As collaborators pass control back and forth, the shared cursor helps maintain common ground.
 We observed that the cursor functions like pointing (another example of the referential function), serving both as a proxy for a collaborator's attention and as a way to direct attention to a location in the workspace.
@@ -417,7 +390,7 @@ For Bower, these bookmarks created a navigation structure — named anchor point
 For Exley, the same jumping externalizes Bower's reading path: each landing scrolls the monitor to where Bower is, so Exley passively sees the route Bower takes through the document.
 The design implication is that non-visual navigation aids — comment-jumping, heading navigation, landmarks — double as ambient awareness channels for sighted collaborators when they are surfaced on a shared display.
 
-<h4 id="sec-screen-reader-narration">4.2.3 Screen reader narration is a shared resource that sometimes helps and sometimes disrupts</h4>
+<h4 id="sec-screen-reader-narration"><span class="ltx_tag ltx_tag_subsubsection">4.2.3 </span>Screen reader narration is a shared resource that sometimes helps and sometimes disrupts</h4>
 
 When the screen reader is speaking out loud, it takes up the verbal channel — if one of the analysts wants to speak, they either need to pause the screen reader or wait for it to finish.
 As a result, we observed how Bower and her collaborators needed to manage the screen reader's narration in conjunction with their discussion.
@@ -435,7 +408,7 @@ Because JAWS was now reading for both of them, Bower slowed its speech rate for 
 
 The takeaway is that assistive output can sometimes compete with human conversation for space in the auditory perceptual channel. Accessible visualization sometimes treats adding a modality (sonification, narration) as strictly additive — more channels, more access. Instead, our observations reflect the fact that the auditory channel can hold either screen-reader speech or collaborative talk, not both at once, so adding narration can crowd out conversation. The design consequence is that auditory representations intended for collaborative use should consider how their output shares a channel with human speech, and ideally offer ways to background or redirect that output.
 
-<h3 id="sec-interdependence">4.3 Interdependence and Access Intimacy in Practice</h3>
+<h3 id="sec-interdependence"><span class="ltx_tag ltx_tag_subsection">4.3 </span>Interdependence and Access Intimacy in Practice</h3>
 
 Disability studies and assistive technology scholars have articulated *interdependence* as a frame for accessibility [[3]](#ref-3), [[14]](#ref-14).
 Interdependence rejects the idea of the self-sufficient individual and instead recognizes that all people rely on others. Therefore, understanding access means attending to social relationships rather than only focusing on individual users.
@@ -450,7 +423,7 @@ First, we discuss how institutionalizing access labor through a dedicated suppor
 Second, we describe how access knowledge circulates as shared infrastructure rather than residing in one person.
 Finally, we reflect on how practicing interdependence requires challenging the conventional goals of accessible data visualization research.
 
-<h4 id="sec-institutionalizing">4.3.1 Institutionalizing access labor shifts agency in collaborative analysis</h4>
+<h4 id="sec-institutionalizing"><span class="ltx_tag ltx_tag_subsubsection">4.3.1 </span>Institutionalizing access labor shifts agency in collaborative analysis</h4>
 
 Formalizing access work through a dedicated Access Assistant role redistributes labor so that experienced researchers can spend more time on research rather than managing access.
 Furey shared that the "Access Assistant has been a game changer" for her because she wants to focus on science, and does not consider herself an access expert.
@@ -471,7 +444,7 @@ This matters because, without institutionalized support, disabled academics ofte
 Even though "disabled workers possess specific knowledge of their workplace and its barriers," many academics experience pushback in the form of questions like "Are you sure you really need that?" when asking for institutional accommodations — especially when the asks are perceived as nonstandard or expensive [[33]](#ref-33).
 Bower Lab's success suggests that comparable structural interventions adapted to other contexts could support other mixed-ability teams.
 
-<h4 id="sec-access-knowledge">4.3.2 Access knowledge is collectively learned and shared as infrastructure for data work</h4>
+<h4 id="sec-access-knowledge"><span class="ltx_tag ltx_tag_subsubsection">4.3.2 </span>Access knowledge is collectively learned and shared as infrastructure for data work</h4>
 
 Bower Lab members develop and share practical access knowledge through collaboratively solving everyday problems.
 This knowledge then circulates interpersonally in the lab such that expertise is held communally rather than by one person.
@@ -486,7 +459,7 @@ It is tempting to think of accessibility as a property of an artifact (i.e. a ch
 This includes knowing how to convert a document, which smoothing parameter renders a map well, or how to bin a gradient into textures. Because that knowledge is held collectively, it survives turnover and accumulates as the lab's institutional memory, rather than vanishing when one person leaves. This suggests that supporting accessible collaboration is not only a matter of producing better artifacts or tools, but of supporting the processes through which a team builds and retains access expertise over time.
 Current visualization accessibility research, which primarily focuses on individual artifacts and single-session use, largely does not address these socio-technical factors of long-term collaboration.
 
-<h4 id="sec-collab-sensemaking">4.3.3 Emphasizing collaborative sensemaking suggests design goals for analysis tools</h4>
+<h4 id="sec-collab-sensemaking"><span class="ltx_tag ltx_tag_subsubsection">4.3.3 </span>Emphasizing collaborative sensemaking suggests design goals for analysis tools</h4>
 
 For Bower, accessibility tools for independent analysis are usually not the most efficient approach.
 Instead, she thinks of collaborative sensemaking as her most efficient workflow — looking at tactile charts together with Pinckney and asking questions.
@@ -507,11 +480,11 @@ If we think of access as understanding and responding to needs, long-term relati
 Taking interdependence seriously as accessible visualization researchers suggests that tools and workflows should be designed not only for individual exploration, but to support long-term collaborative analytical processes that evolve over time like the Bower Lab's.
 For Bower, independent exploration is the inefficient workflow, and understanding emerges through slower, collaborative engagement with data. Designing for this type of work could mean designing for collaborations that evolve over time.
 
-<h2 id="sec-discussion">5 Discussion</h2>
+<h2 id="sec-discussion"><span class="ltx_tag ltx_tag_section">5 </span>Discussion</h2>
 
 In this section, we first synthesize our findings from the contextual inquiry into a set of key insights for visualization accessibility researchers. Then, we build on these insights to present directions for future work designing multi-modal affordances for common ground. Finally, we argue that our findings motivate reframing access in collaborative data analysis as effective bidirectional communication.
 
-<h3 id="sec-synthesis">5.1 Synthesis: Key Insights on Mixed-Ability Common Grounding</h3>
+<h3 id="sec-synthesis"><span class="ltx_tag ltx_tag_subsection">5.1 </span>Synthesis: Key Insights on Mixed-Ability Common Grounding</h3>
 
 Across the tactile map and co-operative computer use scenarios, our observations converge on a set of insights about how common ground is established and maintained in mixed-ability collaborative data analysis:
 
@@ -529,7 +502,7 @@ This could be due to limitations in their existing tooling that made sonificatio
 We therefore are limited to offering evidence that the lab's specific practices are successfully used in this context.
 Nonetheless, we hypothesize that our evidence about the communicative functions they serve are requirements of mixed-ability collaboration more generally, that other settings will satisfy through different site-specific practices.
 
-<h3 id="sec-future-work">5.2 Future Work: Designing Multi-Modal Affordances for Common Ground</h3>
+<h3 id="sec-future-work"><span class="ltx_tag ltx_tag_subsection">5.2 </span>Future Work: Designing Multi-Modal Affordances for Common Ground</h3>
 
 In collaborative visual analytics, common grounding for analysts sharing a single visual display can often be accomplished primarily visually, with some supporting verbal and gestural communication.
 Mixed-ability common grounding, in contrast, requires analysts to resourcefully combine multiple modalities to establish and maintain alignment. Our analysis of three communicative requirements — referential, metalingual, and phatic — showed that while collaborative analytics tools frequently consider the referential function, future research might explore dedicated affordances for metalingual and phatic uses of representations to support common ground.
@@ -542,7 +515,7 @@ This asymmetry points toward a direction for future work examining how tactile o
 
 These directions concern how a collaborator might produce grounding evidence passively, but our observations suggest that just making evidence available doesn't mean it will be easy to receive. Evidence has to be perceived through a channel, and channels vary in how much backgrounded information they can carry. In [Section 4.2.3](#sec-screen-reader-narration), we saw that screen reader narration takes over the verbal/auditory channel, requiring active management to avoid disrupting conversation. A channel already carrying speech cannot easily carry continuous backgrounded signal as well. So designs aiming to fill the tactile gap should look for evidence that is not only passively produced but also peripheral to attend to, perceivable without displacing the receiver's primary task.
 
-<h3 id="sec-access-bidirectional">5.3 Reframing Access as Effective Bidirectional Communication</h3>
+<h3 id="sec-access-bidirectional"><span class="ltx_tag ltx_tag_subsection">5.3 </span>Reframing Access as Effective Bidirectional Communication</h3>
 
 Our findings complicate a common assumption that access is something sighted people provide and blind people receive.
 DeafBlind poet and activist John Lee Clark identifies this assumption directly in his essay "Against Access," asking why access is always a question of whether the sighted world includes disabled people, rather than whether disabled people include the sighted [[10]](#ref-10).
