@@ -1,1 +1,0 @@
-import{p as t}from"./DDHrK8H3.js";import"./B0XwC4Ot.js";const r={get data(){return t.data},get error(){return t.error},get params(){return t.params},get state(){return t.state},get status(){return t.status},get url(){return t.url}},s=r;export{s as p};
