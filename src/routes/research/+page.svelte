@@ -6,9 +6,10 @@
   import Youtube from 'svelte-youtube-embed';
   
   import type { PageProps } from './$types';
-  import { goto, pushState } from '$app/navigation';
+  import { afterNavigate, goto, pushState } from '$app/navigation';
   import { page } from '$app/state';
   import { isVideo, shuffleThemes } from '$lib';
+  import { researchView } from '$lib/research-view.svelte';
 
   let { data }: PageProps = $props();
 
@@ -20,7 +21,14 @@
   let query = $state('');
   let filters = $state({
     themes: [] as string[], 
-    tags: [] as string[] 
+    tags: [] as string[],
+    // 'paper' or 'talk'
+    types: [] as string[]
+  });
+
+  $effect(() => {
+    researchView.papersOnly = _.isEqual(filters.types, ['paper']);
+    return () => (researchView.papersOnly = false);
   });
 
   let pubs = $derived.by(() => {
@@ -33,6 +41,7 @@
 
     if (filters.themes.length) pubs = pubs.filter(pub => filters.themes.every(theme => pub.themes?.includes(theme)));
     if (filters.tags.length) pubs = pubs.filter(pub => filters.tags.every(tag => pub.tags?.includes(tag)));
+    if (filters.types.length) pubs = pubs.filter(pub => filters.types.includes(isVideo(pub) ? 'talk' : 'paper'));
 
     return pubs;
   });
@@ -74,6 +83,7 @@
     query = '';
     filters.themes = [];
     filters.tags = [];
+    filters.types = [];
     syncHistory();
   }
 
@@ -92,11 +102,12 @@
   function parseHash() {
     filters.themes = [];
     filters.tags = [];
+    filters.types = [];
     const hash = location.hash.slice(1);
     if (!hash) return;
 
     for (const [key, value] of new URLSearchParams(hash)) {
-      filters[`${key}s`].push(value);
+      filters[`${key}s` as keyof typeof filters]?.push(value);
     }
   }
 
@@ -104,11 +115,12 @@
     const parts = [
       ...filters.themes.map((t) => `theme=${t}`),
       ...filters.tags.map((t) => `tag=${t}`),
+      ...filters.types.map((t) => `type=${t}`),
     ];
     const hash = parts.length ? `#${parts.join('&')}` : '';
     const url = page.url.pathname + page.url.search + hash;
     pushState(url, {
-      researchFilters: { themes: [...filters.themes], tags: [...filters.tags] },
+      researchFilters: { themes: [...filters.themes], tags: [...filters.tags], types: [...filters.types] },
     });
   }
 
@@ -116,9 +128,10 @@
   $effect(() => {
     const rf = page.state.researchFilters;
     if (!rf) return;
-    if (_.isEqual(rf.themes, filters.themes) && _.isEqual(rf.tags, filters.tags)) return;
+    if (_.isEqual(rf.themes, filters.themes) && _.isEqual(rf.tags, filters.tags) && _.isEqual(rf.types, filters.types)) return;
     filters.themes = rf.themes;
     filters.tags = rf.tags;
+    filters.types = rf.types ?? [];
   });
 
   onMount(() => {
@@ -135,19 +148,25 @@
       });
     }
 
-    if (page.state.researchFilters) {
-      filters.themes = page.state.researchFilters.themes;
-      filters.tags = page.state.researchFilters.tags;
-    } else {
-      parseHash();
-    }
-
     // Initial landing has no researchFilters in history; restore from hash on back
     const onPopState = () => {
       if (!page.state.researchFilters) parseHash();
     };
     addEventListener('popstate', onPopState);
     return () => removeEventListener('popstate', onPopState);
+  });
+
+  // Read filters on arrival, including navigations while already on this page
+  // (e.g., clicking "Papers + Talks" in the header from /research/#type=paper).
+  afterNavigate(() => {
+    const rf = page.state.researchFilters;
+    if (rf) {
+      filters.themes = rf.themes;
+      filters.tags = rf.tags;
+      filters.types = rf.types ?? [];
+    } else {
+      parseHash();
+    }
   });
 </script>
 
@@ -165,7 +184,7 @@
           placeholder="Search title, abstract, or authors..."       
           class="my-2 block text-xs font-sans w-full rounded-md border-gray-300 shadow-xs focus:border-amber-300 focus:ring focus:ring-amber-200 focus:ring-opacity-50" />
 
-    {#if query || filters.themes.length || filters.tags.length}
+    {#if query || filters.themes.length || filters.tags.length || filters.types.length}
       <p class="text-xs text-stone-700 italic">
         Showing {pubs.length} of {data.work.length} items
         <button onclick={clearFilters} class="text-xs text-stone-400 cursor-pointer">(Clear)</button>

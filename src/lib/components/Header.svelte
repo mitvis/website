@@ -2,8 +2,13 @@
   import { page } from '$app/state';
   import { onMount } from 'svelte';
   import Logo from './logos/mitvis.svelte';
+  import { researchView } from '$lib/research-view.svelte';
   
   const path = $derived(page.url.pathname);
+  const onWork = $derived(path.includes('/pubs') || path.includes('/research'));
+  // Paper pages, and the research page filtered to papers, underline only "Papers".
+  const papersOnly = $derived(path.includes('/pubs') || (path.includes('/research') && researchView.papersOnly));
+  const current = 'font-bold underline underline-offset-4 decoration-amber-500';
   
   let isScrolled = $state(false);
   onMount(() => {
@@ -35,10 +40,10 @@
   </a>
 
   <nav class="w-1/10 md:w-auto text-zinc-700 transition-all duration-300 {isScrolled ? 'md:mt-3' : 'md:mt-5'}">
-    <a href="/" class={path === '/' ? 'font-bold underline underline-offset-4 decoration-amber-500' : 'hover:text-zinc-400'}>Home</a>
+    <a href="/" class={path === '/' ? current : 'hover:text-zinc-400'}>Home</a>
     <span class="hidden md:inline">&middot;</span>
-    <a href="/research" class={path.includes('/pubs') || path.includes('/research') ? 'font-bold underline underline-offset-4 decoration-amber-500' : 'hover:text-zinc-400'}>
-      Papers<span class="hidden md:inline">&nbsp;+ Talks</span>
+    <a href="/research" class={onWork ? '' : 'hover:text-zinc-400'}>
+      <span class={onWork ? current : ''}>Papers</span><span class="hidden md:inline {onWork && !papersOnly ? current : ''}">&nbsp;+ Talks</span>
     </a>
   </nav>
 </div>

@@ -9,6 +9,7 @@ declare global {
 			researchFilters?: {
 				themes: string[];
 				tags: string[];
+				types: string[];
 			};
 		}
 		// interface Platform {}
