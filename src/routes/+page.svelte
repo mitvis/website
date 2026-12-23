@@ -3,6 +3,7 @@
   import { onMount } from 'svelte';
   import type { PageProps } from './$types';
   import { shuffleThemes } from '$lib';
+  import SocialGallery from '$lib/components/SocialGallery.svelte';
 
   let { data }: PageProps = $props();
 
@@ -31,6 +32,27 @@
     members = _.shuffle(members);
     alumni = [..._.shuffle(researchAlumni), ..._.shuffle(otherAlumni)];
     shuffled = true;
+  });
+
+  // The block pins 12px under the scrolled header (2.75rem tall), so top-14 = 3.5rem.
+  // On screens too short for the whole sidebar even with Alumni at its minimum, raise the sticky
+  // offset so the block sticks with its bottom (the photo gallery) at the bottom of the screen.
+  let sidebar: HTMLElement | undefined = $state();
+  let sidebarTop: string | undefined = $state();
+
+  onMount(() => {
+    if (!sidebar) return;
+    const el = sidebar;
+    // scrollHeight, not offsetHeight: the block's max height caps the latter.
+    const update = () => (sidebarTop = `min(3.5rem, ${window.innerHeight - el.scrollHeight - 12}px)`);
+    const observer = new ResizeObserver(update);
+    for (const child of el.children) observer.observe(child);
+    window.addEventListener('resize', update);
+    update();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', update);
+    };
   });
 
   const fade = $derived(`transition-opacity duration-300 ${shuffled ? 'opacity-100' : 'opacity-0'}`);
@@ -117,8 +139,10 @@
       <div class="absolute inset-0 bg-gradient-to-b from-transparent from-90% to-white pointer-events-none"></div>
     </div>
 
-    <div class="sticky top-17">
-      <h2 class="text-xl font-black uppercase text-lime-600 mb-2 mt-4">People</h2>
+    <!-- Capped at the viewport's height so the gallery at the bottom stays visible; the Alumni
+         list absorbs the difference, shrinking from 300px to as little as 120px. -->
+    <div bind:this={sidebar} style:top={sidebarTop} class="@container sticky top-14 mt-4 md:flex md:flex-col md:max-h-[calc(100vh-4.25rem)]">
+      <h2 class="text-xl font-black uppercase text-lime-600 mb-2">People</h2>
 
     <div class="shuffle-fade {fade} grid grid-cols-5 md:grid-cols-3 gap-0.5 w-full">
       {#each members as person (person.kerberos)}
@@ -134,8 +158,8 @@
 
     <h3 class="text-sm font-bold text-lime-600 mb-2 mt-4">Alumni</h3>
 
-    <div class="h-[300px] relative">
-      <div class="shuffle-fade {fade} absolute inset-0 h-[300px] overflow-y-auto grid grid-cols-2 md:grid-cols-1 gap-0.5">
+    <div class="h-[300px] md:h-auto md:flex-[1_1_300px] md:min-h-[120px] md:max-h-[300px] relative">
+      <div class="shuffle-fade {fade} absolute inset-0 overflow-y-auto grid grid-cols-2 md:grid-cols-1 gap-0.5">
         {#each alumni as person (person.kerberos)}
           <a href={person.url} class="flex items-center mb-2 group bg-lime-50 border-1 border-lime-200 hover:border-lime-300 rounded-xl hover:shadow-sm px-2 py-1">
             <img src={`/imgs/people/${person.kerberos}.jpg`} alt={person.name} loading="lazy"
@@ -151,7 +175,13 @@
         <div class="absolute inset-0 bg-gradient-to-b from-transparent from-75% to-white pointer-events-none"></div>
       </div>
 
-      <p class="text-sm font-serif font-bold text-lime-600 mb-2 mt-4">Hello from Cambridge, MA!</p>
+      <!-- Sized to the sidebar's width (cqi) so it stays on one line: 14px when there's room,
+           shrinking to no less than 12px. It needs about 13.5× its font size in width. -->
+      <p class="text-[length:clamp(0.75rem,7.2cqi,0.875rem)] text-balance font-serif font-bold text-lime-600 mb-2 mt-4">Hello from Cambridge, MA!</p>
+
+      <div class="shrink-0">
+        <SocialGallery photos={data.socialPhotos} />
+      </div>
     </div>
   </div>
 </div>

@@ -1,4 +1,5 @@
 import type { PageServerLoad } from './$types';
+import fs from 'fs';
 import { compile } from 'mdsvex';
 
 import news from '$lib/data/news.json';
@@ -23,6 +24,16 @@ export const load: PageServerLoad = async () => {
       })),
       desc: (await compile(theme.desc))?.code || theme.desc,
     }))),
-    people
+    people,
+    // Listed here, at build time, so a photo dropped into the folder shows up without code changes.
+    // scripts/resize-social.js names photos by the date they were taken, so sorting by name puts
+    // them newest first; any it couldn't date (not named YYYY-MM-DD…) go last.
+    socialPhotos: fs.readdirSync('static/imgs/social')
+      .filter((file) => /\.(jpe?g|png|webp)$/i.test(file))
+      .sort((a, b) => {
+        const datedA = /^\d{4}-\d{2}-\d{2}/.test(a), datedB = /^\d{4}-\d{2}-\d{2}/.test(b);
+        return datedA !== datedB ? (datedA ? -1 : 1) : datedA ? b.localeCompare(a) : a.localeCompare(b);
+      })
+      .map((file) => `/imgs/social/${file}`)
   };
 };
