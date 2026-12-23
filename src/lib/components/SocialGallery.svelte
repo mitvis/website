@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { fade } from 'svelte/transition';
+  import { fadeEdges } from '$lib/fade-edges';
 
   let { photos }: { photos: string[] } = $props();
 
@@ -95,22 +96,19 @@
     </div>
 
     {#if photos.length > 1}
-      <div class="relative mt-0.5">
-        <div bind:this={strip} class="flex gap-0.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {#each photos as src, i (src)}
-            <button type="button" onclick={() => choose(i)} aria-label={`Show photo ${i + 1} of ${photos.length}`}
-              aria-current={i === current}
-              class="group relative aspect-[4/3] w-[calc((100%-0.375rem)/4.4)] shrink-0 cursor-pointer overflow-hidden rounded-md bg-lime-50">
-              <img {src} alt="" loading="lazy"
-                class="h-full w-full object-cover transition-opacity duration-300 {i === current ? 'opacity-100' : 'opacity-50 group-hover:opacity-90'}" />
-              {#if i === current}
-                <span class="absolute inset-0 rounded-md ring-2 ring-inset ring-lime-500"></span>
-              {/if}
-            </button>
-          {/each}
-        </div>
-        <!-- Fade the strip's right edge to hint that it scrolls -->
-        <div class="pointer-events-none absolute inset-y-0 right-0 w-6 bg-gradient-to-r from-transparent to-white"></div>
+      <div bind:this={strip} {@attach fadeEdges('x')}
+        class="mt-0.5 flex gap-0.5 overflow-x-auto fade-x [--fade-size:1.5rem] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {#each photos as src, i (src)}
+          <button type="button" onclick={() => choose(i)} aria-label={`Show photo ${i + 1} of ${photos.length}`}
+            aria-current={i === current}
+            class="group relative aspect-[4/3] w-[calc((100%-0.375rem)/4.4)] shrink-0 cursor-pointer overflow-hidden rounded-md bg-lime-50">
+            <img {src} alt="" loading="lazy"
+              class="h-full w-full object-cover transition-opacity duration-300 {i === current ? 'opacity-100' : 'opacity-50 group-hover:opacity-90'}" />
+            {#if i === current}
+              <span class="absolute inset-0 rounded-md ring-2 ring-inset ring-lime-500"></span>
+            {/if}
+          </button>
+        {/each}
       </div>
     {/if}
   </div>

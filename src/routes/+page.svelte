@@ -4,6 +4,7 @@
   import type { PageProps } from './$types';
   import { shuffleThemes } from '$lib';
   import SocialGallery from '$lib/components/SocialGallery.svelte';
+  import { fadeEdges } from '$lib/fade-edges';
 
   let { data }: PageProps = $props();
 
@@ -92,7 +93,7 @@
           <h3 class="text-sm font-black text-stone-500 mb-2">Latest & Greatest</h3>
 
           <div class="h-9/10 relative">
-            <div class="absolute inset-0 h-full overflow-y-auto">
+            <div class="absolute inset-0 h-full overflow-y-auto fade-y" {@attach fadeEdges()}>
               {#each theme.pubs as pub}
                 <a href={`/pubs/${pub.slug}`} class="flex flex-col gap-1 group bg-white rounded-md border-1 border-transparent shadow-sm hover:border-amber-300 p-2 mb-2">
                   <p class="text-sm text-amber-600 group-hover:text-amber-500 font-semibold">
@@ -115,7 +116,6 @@
               {/each}
             </div>
 
-            <div class="absolute inset-0 bg-gradient-to-b from-transparent from-90% to-amber-500/10 pointer-events-none"></div>
           </div>
         </div>
       </div>
@@ -127,7 +127,7 @@
     <h2 class="text-xl font-black uppercase text-violet-700 mb-2 mt-4">News</h2>
 
     <div class="h-[300px] relative">
-      <div class="absolute inset-0 h-[300px] overflow-y-auto">
+      <div class="absolute inset-0 h-[300px] overflow-y-auto fade-y" {@attach fadeEdges()}>
         {#each data.news as item}
           <div class="item bg-violet-50 border-1 border-violet-100 rounded-lg p-2 mb-4">
             <p class="text-xs text-zinc-400 italic mb-1">{item.date}</p>
@@ -135,8 +135,6 @@
           </div>
         {/each}
       </div>
-
-      <div class="absolute inset-0 bg-gradient-to-b from-transparent from-90% to-white pointer-events-none"></div>
     </div>
 
     <!-- Capped at the viewport's height so the gallery at the bottom stays visible; the Alumni
@@ -159,7 +157,7 @@
     <h3 class="text-sm font-bold text-lime-600 mb-2 mt-4">Alumni</h3>
 
     <div class="h-[300px] md:h-auto md:flex-[1_1_300px] md:min-h-[120px] md:max-h-[300px] relative">
-      <div class="shuffle-fade {fade} absolute inset-0 overflow-y-auto grid grid-cols-2 md:grid-cols-1 gap-0.5">
+      <div {@attach fadeEdges()} class="shuffle-fade {fade} fade-y absolute inset-0 overflow-y-auto grid grid-cols-2 md:grid-cols-1 gap-0.5">
         {#each alumni as person (person.kerberos)}
           <a href={person.url} class="flex items-center mb-2 group bg-lime-50 border-1 border-lime-200 hover:border-lime-300 rounded-xl hover:shadow-sm px-2 py-1">
             <img src={`/imgs/people/${person.kerberos}.jpg`} alt={person.name} loading="lazy"
@@ -172,7 +170,6 @@
           </a>
         {/each}
         </div>
-        <div class="absolute inset-0 bg-gradient-to-b from-transparent from-75% to-white pointer-events-none"></div>
       </div>
 
       <!-- Sized to the sidebar's width (cqi) so it stays on one line: 14px when there's room,

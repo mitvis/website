@@ -14,6 +14,41 @@
   --color-csail-dark-grey: #525252;
 }
 
+/* Scroll fades: fade-y and fade-x mask a scroll container's content to transparent at its edges,
+   so they work on any background. Pair them with the fadeEdges attachment ($lib/fade-edges.ts),
+   which drops the end fade once scrolled to the end and adds a start fade once scrolled away
+   from the start. Set --fade-size to change the fade's length (default 3rem). Registered so the
+   fades can transition. */
+@property --fade-start {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-end {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@utility fade-y {
+  --fade-end: var(--fade-size, 3rem);
+  mask-image: linear-gradient(to bottom, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
+  transition: --fade-start 200ms, --fade-end 200ms;
+
+  &[data-scrolled] { --fade-start: var(--fade-size, 3rem); }
+  &[data-at-end] { --fade-end: 0px; }
+}
+
+@utility fade-x {
+  --fade-end: var(--fade-size, 3rem);
+  mask-image: linear-gradient(to right, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
+  transition: --fade-start 200ms, --fade-end 200ms;
+
+  &[data-scrolled] { --fade-start: var(--fade-size, 3rem); }
+  &[data-at-end] { --fade-end: 0px; }
+}
+
 @layer base {
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-serif);
