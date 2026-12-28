@@ -1,0 +1,1 @@
+import{n}from"../chunks/BLXQ4ufn.js";import{n as t}from"../chunks/3PlOvyff.js";var e=n({load:()=>r}),r=()=>{t(307,`/research/#type=paper`)};export{e as universal};

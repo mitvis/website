@@ -1,1 +1,0 @@
-import{r as e}from"../chunks/Bq-rPRmx.js";const r=()=>{e(307,"/research/#type=paper")},t=Object.freeze(Object.defineProperty({__proto__:null,load:r},Symbol.toStringTag,{value:"Module"}));export{t as universal};
