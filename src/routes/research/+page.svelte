@@ -144,7 +144,7 @@
     for (const pub of data.work) {
       index.add({
         id: pub.slug,
-        title: pub.title,
+        title: pub.fullTitle ?? pub.title,
         abstract: pub.abstract ?? '',
         authors: pub.authors.map((author) => author.name).join(' '),
         venue: isVideo(pub) ? pub.venue : pub.venue?.full ?? pub.venueKey,

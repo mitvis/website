@@ -11,7 +11,7 @@ export const load: PageLoad = async ({ params }): Promise<SlugPageData> => {
     const pub = parsePub(post);
 
     seo.title = `${pub.fullTitle} | ${siteName}`;
-    seo.desc = pub.abstract ?? missionStatement;
+    seo.desc = pub.abstract || missionStatement;
 
     return {
       slug,
