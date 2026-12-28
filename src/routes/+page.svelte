@@ -9,7 +9,7 @@
 
   let { data }: PageProps = $props();
 
-  const people = Object.entries(data.people).map(([kerberos, person]) => ({
+  const people = Object.entries(data.people as PeopleData).map(([kerberos, person]) => ({
     kerberos,
     ...person,
     firstname: person.name.split(' ')[0],

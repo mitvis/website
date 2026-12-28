@@ -16,7 +16,9 @@
 
 <svelte:head>
   <meta name="citation_title" content={data.fullTitle}>
-  <meta name="citation_pdf_url" content={`https://vis.csail.mit.edu/pubs/${slug}.pdf`}>
+  {#if !data.external_url}
+    <meta name="citation_pdf_url" content={`https://vis.csail.mit.edu/pubs/${slug}.pdf`}>
+  {/if}
   {#if data.doi}
     <meta name="citation_doi" content={data.doi}>
   {/if}
@@ -42,7 +44,7 @@
   {#if data.preprint}
     {data.preprint.server}: {data.preprint.id}
   {:else}
-    {data.venue.full}, {displayYear}
+    {data.venue?.full}, {displayYear}
   {/if}
   {#each data.award ?? [] as award (award)}
     <span class="ml-2 py-1 px-2 text-xs bg-violet-50 border-1 border-violet-200 text-violet-800 rounded-md">
@@ -73,22 +75,22 @@
 </div>
 
 <div class="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 mb-6">
-  {#if html_available && !data.venue.paywall && !data.paywall}
+  {#if html_available && !data.venue?.paywall && !data.paywall}
     <a href={`https://doi.org/${data.doi}`} class="flex bg-amber-100/75 px-4 py-1.5 rounded-md border-1 border-amber-200 hover:border-amber-300 hover:shadow-sm flex items-center gap-2 text-sm text-stone-600 hover:text-amber-700">
       <i class="fas fa-file-lines mr-1"></i> 
       HTML Paper
     </a>
   {/if}
-  <a href={`/pubs/${slug}.pdf`} data-sveltekit-reload class="flex bg-amber-100/75 px-4 py-1.5 rounded-md border-1 border-amber-200 hover:border-amber-300 hover:shadow-sm flex items-center gap-2 text-sm text-stone-600 hover:text-amber-700">
-    <i class="fas fa-file-pdf mr-1"></i> 
+  <a href={data.external_url ?? `/pubs/${slug}.pdf`} data-sveltekit-reload class="flex bg-amber-100/75 px-4 py-1.5 rounded-md border-1 border-amber-200 hover:border-amber-300 hover:shadow-sm flex items-center gap-2 text-sm text-stone-600 hover:text-amber-700">
+    <i class="fas {data.external_url ? 'fa-file-lines' : 'fa-file-pdf'} mr-1"></i> 
     <p class="flex flex-col">
-      <span>PDF Paper</span>
-      {#if html_available && (data.venue.paywall || data.paywall)}
+      <span>{data.external_url ? 'Paper' : 'PDF Paper'}</span>
+      {#if html_available && (data.venue?.paywall || data.paywall)}
         <span class="text-[0.6rem] uppercase text-muted">(Open Access)</span>
       {/if}
     </p>
   </a>
-  {#if html_available && (data.venue.paywall || data.paywall)}
+  {#if html_available && (data.venue?.paywall || data.paywall)}
     <a href={`https://doi.org/${data.doi}`} class="flex bg-amber-100/75 px-4 py-1.5 rounded-md border-1 border-amber-200 hover:border-amber-300 hover:shadow-sm flex items-center gap-2 text-sm text-stone-600 hover:text-amber-700">
       <i class="fas fa-file-lines mr-1"></i> 
       <p class="flex flex-col">

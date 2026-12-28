@@ -43,7 +43,7 @@ export function parsePub({default: content, metadata}: PubModule) {
     subtitle: title[1]?.trim(),
     year: new Date(metadata.date).getUTCFullYear(),
     venueKey: metadata.venue,
-    venue: (venues as VenuesData)[metadata.venue],
+    venue: metadata.venue ? (venues as VenuesData)[metadata.venue] : undefined,
     award: normalizeAwards(metadata.award),
     authors: metadata.authors.map((author) => ({
       ...author,

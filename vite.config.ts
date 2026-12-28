@@ -1,7 +1,6 @@
-import { svelteTesting } from '@testing-library/svelte/vite';
 import tailwindcss from '@tailwindcss/vite';
 import { sveltekit } from '@sveltejs/kit/vite';
-import { defineConfig } from 'vite';
+import { defineConfig } from 'vitest/config';
 import devtoolsJson from 'vite-plugin-devtools-json';
 import { mdsvex } from 'mdsvex';
 import { JSDOM } from 'jsdom';
@@ -12,6 +11,7 @@ import remarkMath from 'remark-math';
 import { remarkTableOfContents } from 'remark-table-of-contents';
 import rehypeKatex from 'rehype-katex-svelte';
 import rehypeSlug from 'rehype-slug';
+// @ts-expect-error remark-preview doesn't ship types
 import preview, {textFormatter} from 'remark-preview';
 
 const abstractFormatter = textFormatter({ length: 2000, maxBlocks: 1 });
@@ -49,28 +49,7 @@ export default defineConfig({
 		noExternal: ['svelte-bricks']
 	},
 	test: {
-		projects: [
-			{
-				extends: './vite.config.ts',
-				plugins: [svelteTesting()],
-				test: {
-					name: 'client',
-					environment: 'jsdom',
-					clearMocks: true,
-					include: ['src/**/*.svelte.{test,spec}.{js,ts}'],
-					exclude: ['src/lib/server/**'],
-					setupFiles: ['./vitest-setup-client.ts']
-				}
-			},
-			{
-				extends: './vite.config.ts',
-				test: {
-					name: 'server',
-					environment: 'node',
-					include: ['src/**/*.{test,spec}.{js,ts}'],
-					exclude: ['src/**/*.svelte.{test,spec}.{js,ts}']
-				}
-			}
-		]
+		environment: 'node',
+		include: ['tests/**/*.test.ts']
 	}
 });

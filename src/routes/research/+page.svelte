@@ -180,7 +180,7 @@
     <h3 class="text-2xl font-black text-stone-700">Our Work</h3>
 
     <input type="search"
-          oninput={(e) => debounceQuery(e.target.value)} 
+          oninput={(e) => debounceQuery(e.currentTarget.value)} 
           placeholder="Search title, abstract, or authors..."       
           class="my-2 block text-xs font-sans w-full rounded-md border-gray-300 shadow-xs focus:border-amber-300 focus:ring focus:ring-amber-200 focus:ring-opacity-50" />
 
@@ -240,7 +240,7 @@
         {#if pub.thumb !== false || pub.video}
           <div class="-mx-3 -mt-3 mb-2 z-10">
             {#if isVideo(pub)}
-              <Youtube id={pub.youtube} animations={false} --title-color="transparent" --title-shadow-color="transparent" --play-button="none">
+              <Youtube id={pub.youtube} thumbnail={undefined} animations={false} --title-color="transparent" --title-shadow-color="transparent" --play-button="none">
                 {#snippet play_button()}
                   <div class="w-full h-full flex items-center justify-center">
                     <i class="fas fa-play text-white text-4xl text-shadow-lg"></i>
@@ -310,8 +310,8 @@
 
           {#if !isVideo(pub)}
             <p class="relative z-1 w-fit">
-              <a href={`/pubs/${pub.slug}.pdf`} data-sveltekit-reload class="text-md text-muted {pub.award ? 'hover:text-violet-800' : 'hover:text-amber-700'} mr-2" aria-label="PDF Paper">
-                <i class="far fa-file-pdf"></i> 
+              <a href={pub.external_url ?? `/pubs/${pub.slug}.pdf`} data-sveltekit-reload class="text-md text-muted {pub.award ? 'hover:text-violet-800' : 'hover:text-amber-700'} mr-2" aria-label={pub.external_url ? 'Paper' : 'PDF Paper'}>
+                <i class="far {pub.external_url ? 'fa-file-lines' : 'fa-file-pdf'}"></i> 
               </a>
 
               {#each pub.materials || [] as material, i (i)}

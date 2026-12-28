@@ -1,5 +1,5 @@
 <script lang="ts">
-  let { pub, slug, displayYear } = $props();
+  let { pub, slug, displayYear }: { pub: Publication; slug: string; displayYear: number } = $props();
 
   let venue = pub.venue;
   let authors = pub.authors.map(author => author.name).join(' AND ');
@@ -16,13 +16,9 @@
   }
 
   function copyBibtex() {
-    navigator.permissions.query({name: "clipboard-write"}).then(result => {
-      if (result.state === "granted" || result.state === "prompt") {
-        navigator.clipboard.writeText(bibtex.textContent ?? '')
-          .then(() => alert('Copied BibTeX citation to clipboard.')) 
-          .catch(err => alert(`Unable to copy BibTeX citation to clipboard: ${err}`));
-      }
-    });
+    navigator.clipboard.writeText(bibtex.textContent ?? '')
+      .then(() => alert('Copied BibTeX citation to clipboard.'))
+      .catch(err => alert(`Unable to copy BibTeX citation to clipboard: ${err}`));
   }
 
   $effect(() => {
@@ -39,11 +35,13 @@
 </h3>
 
 <div class="text-xs bg-stone-100 rounded-md p-2 mb-4 overflow-x-auto">
-  <pre bind:this={bibtex}>@{venue.bibtex.type}&lbrace;{displayYear}-{slug},
+  <pre bind:this={bibtex}>@{venue?.bibtex.type ?? 'misc'}&lbrace;{displayYear}-{slug},
   title = &lbrace;&lbrace;{escape(pub.fullTitle)}&rbrace;&rbrace;,
   author = &lbrace;{escape(authors)}&rbrace;,
-  {venue.bibtex.venue} = &lbrace;{escape(venue.full)}&rbrace;,
-  year = &lbrace;{displayYear}&rbrace;,
+  {#if venue}{venue.bibtex.venue} = &lbrace;{escape(venue.full)}&rbrace;,
+  {:else if pub.preprint}eprint = &lbrace;{pub.preprint.id}&rbrace;,
+  archiveprefix = &lbrace;{pub.preprint.server}&rbrace;,
+  {/if}year = &lbrace;{displayYear}&rbrace;,
   {#if pub.doi}doi = &lbrace;{pub.doi}&rbrace;,
   {/if}url = &lbrace;https://vis.csail.mit.edu/pubs/{slug}&rbrace;
 &rbrace;</pre>

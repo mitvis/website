@@ -11,6 +11,7 @@ npm install
 npm run dev
 ```
 - Check http://localhost:5173/ for your content
+- Run `npm run check` to check types, and `npm test` to build the site and check its content, pages, and links. Both also run on every PR.
 - Make changes and then submit a PR; tag @arvind for review/approval. 
   - (Once a PR is merged, the site will automatically build a static version of the website and deploy it to the `csail-build` branch. This branch will then eventually be slurped up to go live on CSAIL servers by a cron job.)
 
@@ -29,7 +30,7 @@ Add these files:
 
 Add these files:
 
-- Add `<my-paper>.pdf` to `static/pubs`
+- Add `<my-paper>.pdf` to `static/pubs`. If we can't host the PDF, set `external_url` in the paper's `.md` file to where it can be read instead.
 - Add a thumbnail image, `<my-paper>.png`, to `static/imgs/thumbs`. It should be 640x360 or similar widescreen (16:9) aspect ratio.
 - Add a teaser image, `<my-paper>.png`, to `static/imgs/teasers`.
 - Add `<my-paper>.md` to `src/routes/pubs`
