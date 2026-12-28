@@ -5,6 +5,7 @@
   import { shuffleThemes } from '#lib';
   import SocialGallery from '#lib/components/SocialGallery.svelte';
   import { fadeEdges } from '#lib/fade-edges.js';
+  import { playWhenVisible } from '#lib/play-when-visible.js';
 
   let { data }: PageProps = $props();
 
@@ -83,7 +84,10 @@
           <p class="prose prose-sm prose-stone-700 prose-a:font-normal prose-a:italic prose-a:no-underline prose-a:hover:underline mb-2">{@html theme.desc}</p>
 
           <a href={theme.video_url}>
-            <video autoplay muted loop playsinline class="w-full h-auto rounded-md border-1 border-zinc-200">
+            <!-- Phones show the video at about 155px wide, so they get a 480px-wide encode -->
+            <video muted loop playsinline preload="none" poster={`/videos/themes/${theme.key}.webp`}
+              {@attach playWhenVisible()} class="w-full h-auto rounded-md border-1 border-zinc-200">
+              <source src={`/videos/themes/${theme.key}-480w.mp4`} type="video/mp4" media="(max-width: 767px)">
               <source src={`/videos/themes/${theme.key}.mp4`} type="video/mp4">
             </video>
           </a>
