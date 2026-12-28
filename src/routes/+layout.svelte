@@ -1,6 +1,6 @@
 <script lang="ts">
-	import Header from '$lib/components/Header.svelte';
-	import Seo from '$lib/components/Seo.svelte';
+	import Header from '#lib/components/Header.svelte';
+	import Seo from '#lib/components/Seo.svelte';
 	import '../app.css';
 
 	let { children } = $props();

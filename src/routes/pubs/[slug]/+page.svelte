@@ -1,9 +1,9 @@
 <script lang="ts">
   import type { PageProps } from './$types';
   import { page } from '$app/state';
-  import ArticlePub from '$lib/components/ArticlePub.svelte';
-  import StubPub from '$lib/components/StubPub.svelte';
-  import { isMemberAuthor } from '$lib';
+  import ArticlePub from '#lib/components/ArticlePub.svelte';
+  import StubPub from '#lib/components/StubPub.svelte';
+  import { isMemberAuthor } from '#lib';
 
   let { data }: PageProps = $props();
 

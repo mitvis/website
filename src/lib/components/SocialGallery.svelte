@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { fade } from 'svelte/transition';
-  import { fadeEdges } from '$lib/fade-edges';
+  import { fadeEdges } from '#lib/fade-edges.js';
 
   let { photos }: { photos: string[] } = $props();
 

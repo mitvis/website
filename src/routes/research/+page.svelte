@@ -6,10 +6,10 @@
   import Youtube from 'svelte-youtube-embed';
   
   import type { PageProps } from './$types';
-  import { afterNavigate, goto, pushState } from '$app/navigation';
+  import { afterNavigate, goto } from '$app/navigation';
   import { page } from '$app/state';
-  import { isVideo, shuffleThemes } from '$lib';
-  import { researchView } from '$lib/research-view.svelte';
+  import { isVideo, shuffleThemes } from '#lib';
+  import { researchView } from '#lib/research-view.svelte.js';
 
   let { data }: PageProps = $props();
 
@@ -119,8 +119,11 @@
     ];
     const hash = parts.length ? `#${parts.join('&')}` : '';
     const url = page.url.pathname + page.url.search + hash;
-    pushState(url, {
-      researchFilters: { themes: [...filters.themes], tags: [...filters.tags], types: [...filters.types] },
+    goto(url, {
+      shallow: true,
+      state: {
+        researchFilters: { themes: [...filters.themes], tags: [...filters.tags], types: [...filters.types] },
+      },
     });
   }
 
@@ -158,7 +161,9 @@
 
   // Read filters on arrival, including navigations while already on this page
   // (e.g., clicking "Papers + Talks" in the header from /research/#type=paper).
-  afterNavigate(() => {
+  afterNavigate(({ shallow }) => {
+    // Filter changes made on this page are shallow navigations, and already applied
+    if (shallow) return;
     const rf = page.state.researchFilters;
     if (rf) {
       filters.themes = rf.themes;

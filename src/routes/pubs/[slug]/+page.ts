@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit';
 import type { PageLoad } from './$types';
 
-import { missionStatement, parsePub, seo, siteName } from '$lib';
+import { missionStatement, parsePub, seo, siteName } from '#lib';
 
 export const load: PageLoad = async ({ params }): Promise<SlugPageData> => {
   const slug = params.slug;

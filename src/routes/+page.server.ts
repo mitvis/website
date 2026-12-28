@@ -2,9 +2,9 @@ import type { PageServerLoad } from './$types';
 import fs from 'fs';
 import { compile } from 'mdsvex';
 
-import news from '$lib/data/news.json';
-import people from '$lib/data/people.json';
-import { getThemesWithPubs } from '$lib';
+import news from '#lib/data/news.json';
+import people from '#lib/data/people.json';
+import { getThemesWithPubs } from '#lib';
 
 // Runs at build time only. The result is serialized into the prerendered page,
 // so the browser doesn't download the markdown compiler or every publication.
