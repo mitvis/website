@@ -26,7 +26,7 @@ export const load: PageServerLoad = async () => {
     }))),
     people,
     // Listed here, at build time, so a photo dropped into the folder shows up without code changes.
-    // scripts/resize-social.js names photos by the date they were taken, so sorting by name puts
+    // scripts/resize-photos.js names photos by the date they were taken, so sorting by name puts
     // them newest first; any it couldn't date (not named YYYY-MM-DD…) go last.
     socialPhotos: fs.readdirSync('static/imgs/social')
       .filter((file) => /\.(jpe?g|png|webp)$/i.test(file))

@@ -8,9 +8,9 @@
 		"#lib/*": "./src/lib/*"
 	},
 	"scripts": {
-		"predev": "node scripts/resize-social.js",
+		"predev": "node scripts/resize-photos.js",
 		"dev": "vite dev",
-		"prebuild": "node scripts/resize-social.js",
+		"prebuild": "node scripts/resize-photos.js",
 		"build": "vite build",
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync || echo ''",

@@ -22,7 +22,8 @@ Edit these files:
 Add these files:
 - Add a square photo to `static/imgs/people`
   - filename must match the key you used for your entry in `src/data/people.json`
-  - extension must be `.jpg`
+  - `.jpg` is best, but `.jpeg`, `.png` and `.webp` are converted to `.jpg` for you
+  - any size is fine: `npm run dev` and `npm run build` shrink it to 400px
 
 ## Adding a paper
 
