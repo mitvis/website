@@ -15,6 +15,14 @@
 //    /imgs/people/<kerberos>.jpg.
 // 2. Shrinks each to at most 400px on its longest edge. The largest a headshot is shown is about
 //    150 CSS px, in the front page's People grid on narrow screens, so 400px covers 2x screens.
+//
+// static/imgs/thumbs/: paper thumbnails, named by slug (e.g., vega-lite.png).
+// 1. Converts .jpg, .jpeg and .webp thumbnails to .png, since pages link to
+//    /imgs/thumbs/<slug>.png. They're also papers' link previews (og:image), where PNG is safer
+//    than WebP.
+// 2. Shrinks each to at most 640px wide, as a PNG of at most 256 colors. The research page shows
+//    them at most 300 CSS px wide, so 640px covers 2x screens. Only thumbnails wider than that
+//    are shrunk, so the same file isn't reduced to 256 colors again on every run.
 
 import fs from 'fs/promises';
 import path from 'path';
@@ -26,14 +34,16 @@ const EXTENSIONS = new Set(['.jpg', '.jpeg', '.png', '.webp']);
 const listPhotos = async (dir) =>
   (await fs.readdir(dir)).filter((f) => EXTENSIONS.has(path.extname(f).toLowerCase()));
 
-// Shrinks a photo to fit within maxEdge and bakes in its EXIF orientation, writing it to output
-// (which may be the same file) as `format`, or as its own format when that's omitted. Returns
-// false, writing nothing, if the photo already fits, is upright and needs no conversion.
-async function shrink(file, { maxEdge, output = file, format, label }) {
+// Shrinks a photo to fit within maxWidth and maxHeight (either may be omitted) and bakes in its
+// EXIF orientation, writing it to output (which may be the same file) as `format`, or as its own
+// format when that's omitted. `palette` saves PNGs with at most 256 colors, which is lossy but
+// invisible for screenshots and much smaller. Returns false, writing nothing, if the photo
+// already fits, is upright and needs no conversion.
+async function shrink(file, { maxWidth, maxHeight, output = file, format, palette = false, label }) {
   const input = await fs.readFile(file);
   const { width, height, orientation } = await sharp(input).metadata();
 
-  const tooBig = Math.max(width, height) > maxEdge;
+  const tooBig = width > (maxWidth ?? Infinity) || height > (maxHeight ?? Infinity);
   const needsRotation = orientation !== undefined && orientation !== 1;
   if (!tooBig && !needsRotation && output === file) return false;
 
@@ -41,10 +51,11 @@ async function shrink(file, { maxEdge, output = file, format, label }) {
   // appear sideways once the metadata is stripped.
   let image = sharp(input)
     .rotate()
-    .resize({ width: maxEdge, height: maxEdge, fit: 'inside', withoutEnlargement: true });
+    .resize({ width: maxWidth, height: maxHeight, fit: 'inside', withoutEnlargement: true });
 
   format ??= path.extname(file).toLowerCase().slice(1);
-  if (format === 'png') image = image.png({ compressionLevel: 9 });
+  // sharp only uses `effort` for palette PNGs, and setting it turns palette on.
+  if (format === 'png') image = image.png(palette ? { palette, effort: 10 } : { compressionLevel: 9 });
   else if (format === 'webp') image = image.webp({ quality: 80 });
   else image = image.jpeg({ quality: 80, mozjpeg: true });
 
@@ -97,28 +108,32 @@ for (const file of await listPhotos(SOCIAL)) {
 
 // 2. Resize
 for (const file of await listPhotos(SOCIAL)) {
-  await shrink(path.join(SOCIAL, file), { maxEdge: 1200, label: 'social photos' });
+  await shrink(path.join(SOCIAL, file), { maxWidth: 1200, maxHeight: 1200, label: 'social photos' });
 }
 
-// Headshots
+// Headshots and thumbnails
 
-const PEOPLE = 'static/imgs/people';
+// Shrinks each photo in dir, first converting any that aren't `ext` (the extension pages link
+// to), which shrinks them too.
+async function prepare(dir, ext, format, options) {
+  for (const file of await listPhotos(dir)) {
+    const filepath = path.join(dir, file);
+    const { name, ext: fileExt } = path.parse(file);
 
-for (const file of await listPhotos(PEOPLE)) {
-  const filepath = path.join(PEOPLE, file);
-  const { name, ext } = path.parse(file);
+    if (fileExt === ext) {
+      await shrink(filepath, options);
+      continue;
+    }
 
-  if (ext === '.jpg') {
-    await shrink(filepath, { maxEdge: 400, label: 'headshots' });
-    continue;
+    const output = path.join(dir, `${name}${ext}`);
+    if (await fs.access(output).then(() => true, () => false)) {
+      console.warn(`${options.label}: both ${file} and ${name}${ext} exist; the site only shows ${name}${ext}, so delete whichever is out of date`);
+      continue;
+    }
+    await shrink(filepath, { ...options, output, format });
+    await fs.unlink(filepath);
   }
-
-  // 1. Convert to .jpg, which shrinks it too
-  const output = path.join(PEOPLE, `${name}.jpg`);
-  if (await fs.access(output).then(() => true, () => false)) {
-    console.warn(`headshots: both ${file} and ${name}.jpg exist; the site only shows ${name}.jpg, so delete whichever is out of date`);
-    continue;
-  }
-  await shrink(filepath, { maxEdge: 400, output, format: 'jpeg', label: 'headshots' });
-  await fs.unlink(filepath);
 }
+
+await prepare('static/imgs/people', '.jpg', 'jpeg', { maxWidth: 400, maxHeight: 400, label: 'headshots' });
+await prepare('static/imgs/thumbs', '.png', 'png', { maxWidth: 640, palette: true, label: 'thumbnails' });
