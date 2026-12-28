@@ -14,7 +14,7 @@
   let { data }: PageProps = $props();
 
   const index = new FlexSearch.Document({
-    index: ['title', 'abstract', 'authors', 'venue'],
+    index: ['text'],
     tokenize: 'forward'
   });
 
@@ -144,10 +144,13 @@
     for (const pub of data.work) {
       index.add({
         id: pub.slug,
-        title: pub.fullTitle ?? pub.title,
-        abstract: pub.abstract ?? '',
-        authors: pub.authors.map((author) => author.name).join(' '),
-        venue: isVideo(pub) ? pub.venue : pub.venue?.full ?? pub.venueKey,
+        // One field, so a search can mix, e.g., an author and a topic
+        text: [
+          pub.fullTitle ?? pub.title,
+          pub.abstract,
+          ...pub.authors.map((author) => author.name),
+          isVideo(pub) ? pub.venue : pub.venue?.full ?? pub.venueKey,
+        ].join(' '),
       });
     }
 
