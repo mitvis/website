@@ -55,7 +55,7 @@ materials:
 
   <section>
     <p class="ltx_p" style="font-weight: bold; background: #F0B32377; border-bottom: 1px solid #898D8D; margin: 0; padding: 1em; text-align: center;">
-      This paper's prototypes have been implemented in <a href="https://mitvis.github.io/olli/">Olli</a> — an open source Javascript library.
+      This paper's prototypes have been implemented in <a href="https://mitvis.github.io/olli/" class="text-amber-900!">Olli</a> — an open source Javascript library.
     </p>
   </section>
 
@@ -432,7 +432,7 @@ materials:
         The video below, narrated by Hajas, demonstrates how hierarchical structures and keyboard navigation works in practice.
       </p>
 
-      <iframe width="560" height="315" src="https://www.youtube.com/embed/JSWyT4Ttimw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      <iframe width="560" height="315" src="https://www.youtube.com/embed/JSWyT4Ttimw" title="Demo of hierarchical structures and keyboard navigation, narrated by Hajas" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
       <p>
         Finally, we preview updates to the implementation and user experience we are working on for a future open source software release, led by <a href="https://mattblanco.me/">Matt Blanco</a>.

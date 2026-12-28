@@ -50,7 +50,7 @@
     </span>
   {/each}
   {#if data.doi}
-    <a href={`https://doi.org/${data.doi}`} class="ml-2 py-1 px-2 text-xs bg-stone-200 border-1 border-stone-400/50 text-stone-500 rounded-md hover:text-stone-600 hover:border-stone-400/75 hover:shadow-sm">
+    <a href={`https://doi.org/${data.doi}`} class="ml-2 py-1 px-2 text-xs bg-stone-200 border-1 border-stone-400/50 text-stone-600 rounded-md hover:text-stone-700 hover:border-stone-400/75 hover:shadow-sm">
       DOI
     </a>
   {/if}
@@ -66,7 +66,7 @@
       {/if}
       <div class="flex flex-col">
         <p class={`text-md text-stone-600 ${author.url ? 'group-hover:text-amber-700 group-hover:underline' : ''}`}>{author.name} {#if author.equal}* {/if}</p>
-        <p class="text-xs text-stone-400">{author.affiliation || 'MIT CSAIL'}</p>
+        <p class="text-xs text-muted">{author.affiliation || 'MIT CSAIL'}</p>
       </div>
     </a>
   {/each}
@@ -84,7 +84,7 @@
     <p class="flex flex-col">
       <span>PDF Paper</span>
       {#if html_available && (data.venue.paywall || data.paywall)}
-        <span class="text-[0.6rem] uppercase text-stone-400">(Open Access)</span>
+        <span class="text-[0.6rem] uppercase text-muted">(Open Access)</span>
       {/if}
     </p>
   </a>
@@ -93,7 +93,7 @@
       <i class="fas fa-file-lines mr-1"></i> 
       <p class="flex flex-col">
         <span>HTML Paper</span>
-        <span class="text-[0.6rem] uppercase text-stone-400">(Paywalled)</span>
+        <span class="text-[0.6rem] uppercase text-muted">(Paywalled)</span>
       </p>
     </a>
   {/if}

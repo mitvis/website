@@ -12,6 +12,9 @@
   --color-csail-yellow: #F0B323;
   --color-csail-light-grey: #898D8D;
   --color-csail-dark-grey: #525252;
+
+  /* Secondary text (venues, affiliations, counts). At least 4.5:1 on white and on every card tint. */
+  --color-muted: #69625c;
 }
 
 /* Scroll fades: fade-y and fade-x mask a scroll container's content to transparent at its edges,

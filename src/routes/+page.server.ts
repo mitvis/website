@@ -4,12 +4,13 @@ import { compile } from 'mdsvex';
 
 import news from '#lib/data/news.json';
 import people from '#lib/data/people.json';
-import { getThemesWithPubs } from '#lib';
+import { getPubs, getThemesWithPubs } from '#lib';
 
 // Runs at build time only. The result is serialized into the prerendered page,
 // so the browser doesn't download the markdown compiler or every publication.
 export const load: PageServerLoad = async () => {
   const themes = await getThemesWithPubs();
+  const pubs = await getPubs();
 
   return {
     news: await Promise.all(news.slice(0, 10).map(async (item) => ({
@@ -23,6 +24,8 @@ export const load: PageServerLoad = async () => {
         slug, fullTitle, authors, venue, year, award
       })),
       desc: (await compile(theme.desc))?.code || theme.desc,
+      // Names the video's link, for screen readers
+      video_title: pubs.find((pub) => theme.video_url === `/pubs/${pub.slug}`)?.fullTitle ?? theme.name
     }))),
     people,
     // Listed here, at build time, so a photo dropped into the folder shows up without code changes.
