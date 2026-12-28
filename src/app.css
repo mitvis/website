@@ -1,8 +1,8 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/forms';
 @plugin '@tailwindcss/typography';
-@import '$lib/css/LaTeXML.css';
-@import '$lib/css/prism-material-oceanic.css';
+@import './lib/css/LaTeXML.css';
+@import './lib/css/prism-material-oceanic.css';
 
 @theme {
 	--font-sans: 'Cabin', system-ui, sans-serif;
@@ -15,7 +15,7 @@
 }
 
 /* Scroll fades: fade-y and fade-x mask a scroll container's content to transparent at its edges,
-   so they work on any background. Pair them with the fadeEdges attachment ($lib/fade-edges.ts),
+   so they work on any background. Pair them with the fadeEdges attachment (#lib/fade-edges.ts),
    which drops the end fade once scrolled to the end and adds a start fade once scrolled away
    from the start. Set --fade-size to change the fade's length (default 3rem). Registered so the
    fades can transition. */

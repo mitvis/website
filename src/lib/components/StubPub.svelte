@@ -1,6 +1,6 @@
 <script lang="ts">
-  import PubVideo from '$lib/components/PubVideo.svelte';
-  import Bibtex from '$lib/components/Bibtex.svelte';
+  import PubVideo from '#lib/components/PubVideo.svelte';
+  import Bibtex from '#lib/components/Bibtex.svelte';
 
   let { data, displayYear, slug } = $props();
 </script>

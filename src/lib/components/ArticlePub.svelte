@@ -1,9 +1,9 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import PubVideo from '$lib/components/PubVideo.svelte';
-  import Bibtex from '$lib/components/Bibtex.svelte';
-  import TableOfContents from '$lib/components/TableOfContents.svelte';
-  import { seo, siteName } from '$lib';
+  import PubVideo from '#lib/components/PubVideo.svelte';
+  import Bibtex from '#lib/components/Bibtex.svelte';
+  import TableOfContents from '#lib/components/TableOfContents.svelte';
+  import { seo, siteName } from '#lib';
   let { data, displayYear, slug } = $props();
 
   let abstract: string;

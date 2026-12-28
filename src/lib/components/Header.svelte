@@ -2,7 +2,7 @@
   import { page } from '$app/state';
   import { onMount } from 'svelte';
   import Logo from './logos/mitvis.svelte';
-  import { researchView } from '$lib/research-view.svelte';
+  import { researchView } from '#lib/research-view.svelte.js';
   
   const path = $derived(page.url.pathname);
   const onWork = $derived(path.includes('/pubs') || path.includes('/research'));

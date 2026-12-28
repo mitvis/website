@@ -1,9 +1,9 @@
 import _ from 'lodash';
 import type { PageServerLoad } from './$types';
-import { getPubs, getThemes, sortByDate } from '$lib';
-import people from '$lib/data/people.json';
-import tags from '$lib/data/tags.json';
-import videosData from '$lib/data/videos.json';
+import { getPubs, getThemes, sortByDate } from '#lib';
+import people from '#lib/data/people.json';
+import tags from '#lib/data/tags.json';
+import videosData from '#lib/data/videos.json';
 
 // Runs at build time only. The result is serialized into the prerendered page,
 // so the browser doesn't have to load every publication before the page settles.

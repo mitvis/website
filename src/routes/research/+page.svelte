@@ -6,10 +6,10 @@
   import Youtube from 'svelte-youtube-embed';
   
   import type { PageProps } from './$types';
-  import { afterNavigate, goto, pushState } from '$app/navigation';
+  import { afterNavigate, goto } from '$app/navigation';
   import { page } from '$app/state';
-  import { isVideo, shuffleThemes } from '$lib';
-  import { researchView } from '$lib/research-view.svelte';
+  import { isVideo, shuffleThemes } from '#lib';
+  import { researchView } from '#lib/research-view.svelte.js';
 
   let { data }: PageProps = $props();
 
@@ -119,8 +119,11 @@
     ];
     const hash = parts.length ? `#${parts.join('&')}` : '';
     const url = page.url.pathname + page.url.search + hash;
-    pushState(url, {
-      researchFilters: { themes: [...filters.themes], tags: [...filters.tags], types: [...filters.types] },
+    goto(url, {
+      shallow: true,
+      state: {
+        researchFilters: { themes: [...filters.themes], tags: [...filters.tags], types: [...filters.types] },
+      },
     });
   }
 
@@ -158,7 +161,9 @@
 
   // Read filters on arrival, including navigations while already on this page
   // (e.g., clicking "Papers + Talks" in the header from /research/#type=paper).
-  afterNavigate(() => {
+  afterNavigate(({ shallow }) => {
+    // Filter changes made on this page are shallow navigations, and already applied
+    if (shallow) return;
     const rf = page.state.researchFilters;
     if (rf) {
       filters.themes = rf.themes;
@@ -225,13 +230,15 @@
   <h3 class="text-xl font-black text-stone-700 mb-4 mt-10">{year}</h3>
 
   <!-- Masonry measures its width in the browser; until then, assume a typical
-       desktop width (4 columns) so the prerendered layout doesn't start as 1 column -->
+       desktop width (4 columns) so the prerendered layout doesn't start as 1 column.
+       A year's grid can update once more while it's being removed, after its key has
+       left pubsByYear, so fall back to no items; Masonry throws on undefined. -->
   <Masonry 
     masonryWidth={1200}
     minColWidth={250}
     maxColWidth={300}
     gap={30}
-    items={pubsByYear[year]} idKey="slug">
+    items={pubsByYear[year] ?? []} idKey="slug">
 
     {#snippet children({ item: pub })}
       <div class="p-3 rounded-lg overflow-hidden shadow-sm hover:shadow-md hover:cursor-pointer transition-all duration-200 border-1 {pub.award ? 'bg-violet-50 border-violet-200 hover:bg-violet-100 hover:border-violet-300' : pub.feature ? 'bg-amber-500/10 border-amber-200 hover:bg-amber-400/18 hover:border-amber-300' : 'bg-white border-stone-200/50 hover:bg-stone-100/75 hover:border-stone-300'}">

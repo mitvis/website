@@ -2,9 +2,9 @@
   import _ from 'lodash';
   import { onMount } from 'svelte';
   import type { PageProps } from './$types';
-  import { shuffleThemes } from '$lib';
-  import SocialGallery from '$lib/components/SocialGallery.svelte';
-  import { fadeEdges } from '$lib/fade-edges';
+  import { shuffleThemes } from '#lib';
+  import SocialGallery from '#lib/components/SocialGallery.svelte';
+  import { fadeEdges } from '#lib/fade-edges.js';
 
   let { data }: PageProps = $props();
 
