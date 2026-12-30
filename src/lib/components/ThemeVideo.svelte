@@ -28,7 +28,7 @@
 
   {#if mounted}
     <button type="button" onclick={() => (choice = !playing)} aria-label={`${playing ? 'Pause' : 'Play'} video: ${title}`}
-      class="absolute right-1.5 bottom-1.5 flex size-6 cursor-pointer items-center justify-center rounded-full bg-white/85 text-stone-500 hover:bg-white hover:text-stone-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700">
+      class="absolute right-1.5 bottom-1.5 flex size-6 cursor-pointer items-center justify-center rounded-full border-1 border-stone-300 bg-white/85 shadow-sm text-stone-500 hover:bg-white hover:text-stone-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700">
       <svg viewBox="0 0 16 16" class="size-3" fill="currentColor" aria-hidden="true">
         {#if playing}
           <path d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z" />
