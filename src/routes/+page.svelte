@@ -1,11 +1,12 @@
 <script lang="ts">
   import _ from 'lodash';
   import { onMount } from 'svelte';
+  import { prefersReducedMotion } from 'svelte/motion';
   import type { PageProps } from './$types';
   import { shuffleThemes } from '#lib';
   import SocialGallery from '#lib/components/SocialGallery.svelte';
-  import ThemeVideo from '#lib/components/ThemeVideo.svelte';
   import { fadeEdges } from '#lib/fade-edges.js';
+  import { playWhenVisible } from '#lib/play-when-visible.js';
 
   let { data }: PageProps = $props();
 
@@ -83,7 +84,14 @@
           </a>
           <p class="prose prose-sm prose-stone-700 prose-a:font-normal prose-a:italic prose-a:no-underline prose-a:hover:underline mb-2">{@html theme.desc}</p>
 
-          <ThemeVideo name={theme.key} href={theme.video_url} title={theme.video_title} />
+          <a href={theme.video_url} aria-label={theme.video_title}>
+            <!-- Phones show the video at about 155px wide, so they get a 480px-wide encode -->
+            <video muted loop playsinline preload="none" poster={`/videos/themes/${theme.key}.webp`}
+              {@attach playWhenVisible(!prefersReducedMotion.current)} class="w-full h-auto rounded-md border-1 border-zinc-200">
+              <source src={`/videos/themes/${theme.key}-480w.mp4`} type="video/mp4" media="(max-width: 767px)">
+              <source src={`/videos/themes/${theme.key}.mp4`} type="video/mp4">
+            </video>
+          </a>
         </div>
 
         <div class="w-1/2 my-1">
@@ -137,7 +145,7 @@
     <!-- Capped at the viewport's height so the gallery at the bottom stays visible; the Alumni
          list absorbs the difference, shrinking from 300px to as little as 120px. -->
     <div bind:this={sidebar} style:top={sidebarTop} class="@container sticky top-14 mt-4 md:flex md:flex-col md:max-h-[calc(100vh-4.25rem)]">
-      <h2 class="text-xl font-black uppercase text-lime-600 mb-2">People</h2>
+      <h2 class="text-xl font-black uppercase text-lime-700 mb-2">People</h2>
 
     <div class="shuffle-fade {fade} grid grid-cols-5 md:grid-cols-3 gap-0.5 w-full">
       {#each members as person (person.kerberos)}
