@@ -4,8 +4,8 @@
   import type { PageProps } from './$types';
   import { shuffleThemes } from '#lib';
   import SocialGallery from '#lib/components/SocialGallery.svelte';
+  import ThemeVideo from '#lib/components/ThemeVideo.svelte';
   import { fadeEdges } from '#lib/fade-edges.js';
-  import { playWhenVisible } from '#lib/play-when-visible.js';
 
   let { data }: PageProps = $props();
 
@@ -71,36 +71,29 @@
 
 <div class="md:flex">
   <div class="w-full md:w-4/5 md:mr-7">
-    <h2 class="text-xl font-black uppercase text-amber-600 mb-2 mt-4">Research Themes</h2>
+    <h2 class="text-xl font-black uppercase text-amber-700 mb-2 mt-4">Research Themes</h2>
 
     <div class="shuffle-fade {fade}">
     {#each themes as theme (theme.key)}
       <div class="flex gap-4 bg-amber-500/10 border-1 border-amber-200 rounded-lg mb-7 p-4">
 
         <div class="w-1/2">
-          <a href={`/research/#theme=${theme.key}`} class="hover:underline hover:decoration-amber-600">
-            <h2 class="text-lg font-black text-amber-600">{theme.name}</h2>
+          <a href={`/research/#theme=${theme.key}`} class="hover:underline hover:decoration-amber-700">
+            <h2 class="text-lg font-black text-amber-700">{theme.name}</h2>
           </a>
           <p class="prose prose-sm prose-stone-700 prose-a:font-normal prose-a:italic prose-a:no-underline prose-a:hover:underline mb-2">{@html theme.desc}</p>
 
-          <a href={theme.video_url}>
-            <!-- Phones show the video at about 155px wide, so they get a 480px-wide encode -->
-            <video muted loop playsinline preload="none" poster={`/videos/themes/${theme.key}.webp`}
-              {@attach playWhenVisible()} class="w-full h-auto rounded-md border-1 border-zinc-200">
-              <source src={`/videos/themes/${theme.key}-480w.mp4`} type="video/mp4" media="(max-width: 767px)">
-              <source src={`/videos/themes/${theme.key}.mp4`} type="video/mp4">
-            </video>
-          </a>
+          <ThemeVideo name={theme.key} href={theme.video_url} title={theme.video_title} />
         </div>
 
         <div class="w-1/2 my-1">
-          <h3 class="text-sm font-black text-stone-500 mb-2">Latest & Greatest</h3>
+          <h3 class="text-sm font-black text-muted mb-2">Latest & Greatest</h3>
 
           <div class="h-9/10 relative">
             <div class="absolute inset-0 h-full overflow-y-auto fade-y" {@attach fadeEdges()}>
               {#each theme.pubs as pub}
                 <a href={`/pubs/${pub.slug}`} class="flex flex-col gap-1 group bg-white rounded-md border-1 border-transparent shadow-sm hover:border-amber-300 p-2 mb-2">
-                  <p class="text-sm text-amber-600 group-hover:text-amber-500 font-semibold">
+                  <p class="text-sm text-amber-700 group-hover:text-amber-800 font-semibold">
                     {pub.fullTitle}
                   </p>
 
@@ -110,7 +103,7 @@
                     {/each}
                   </p>
 
-                  <p class="text-xs text-stone-400">
+                  <p class="text-xs text-muted">
                     {pub.venue?.short} {pub.year}
                     {#if pub.award}
                     &middot;  <span class="text-violet-800 font-semibold">{pub.award.join(' · ')}</span>
@@ -134,8 +127,8 @@
       <div class="absolute inset-0 h-[300px] overflow-y-auto fade-y" {@attach fadeEdges()}>
         {#each data.news as item}
           <div class="item bg-violet-50 border-1 border-violet-100 rounded-lg p-2 mb-4">
-            <p class="text-xs text-zinc-400 italic mb-1">{item.date}</p>
-            <p class="prose prose-sm prose-zinc-600 prose-a:text-violet-800 prose-a:no-underline prose-a:font-bold prose-a:hover:text-violet-400">{@html item.desc}</p>
+            <p class="text-xs text-muted italic mb-1">{item.date}</p>
+            <p class="prose prose-sm prose-zinc-600 prose-a:text-violet-800 prose-a:no-underline prose-a:font-bold prose-a:hover:text-violet-600">{@html item.desc}</p>
           </div>
         {/each}
       </div>
@@ -144,7 +137,7 @@
     <!-- Capped at the viewport's height so the gallery at the bottom stays visible; the Alumni
          list absorbs the difference, shrinking from 300px to as little as 120px. -->
     <div bind:this={sidebar} style:top={sidebarTop} class="@container sticky top-14 mt-4 md:flex md:flex-col md:max-h-[calc(100vh-4.25rem)]">
-      <h2 class="text-xl font-black uppercase text-lime-600 mb-2">People</h2>
+      <h2 class="text-xl font-black uppercase text-lime-700 mb-2">People</h2>
 
     <div class="shuffle-fade {fade} grid grid-cols-5 md:grid-cols-3 gap-0.5 w-full">
       {#each members as person (person.kerberos)}
@@ -158,7 +151,7 @@
       {/each}
     </div>
 
-    <h3 class="text-sm font-bold text-lime-600 mb-2 mt-4">Alumni</h3>
+    <h3 class="text-sm font-bold text-lime-700 mb-2 mt-4">Alumni</h3>
 
     <div class="h-[300px] md:h-auto md:flex-[1_1_300px] md:min-h-[120px] md:max-h-[300px] relative">
       <div {@attach fadeEdges()} class="shuffle-fade {fade} fade-y absolute inset-0 overflow-y-auto grid grid-cols-2 md:grid-cols-1 gap-0.5">
@@ -178,7 +171,7 @@
 
       <!-- Sized to the sidebar's width (cqi) so it stays on one line: 14px when there's room,
            shrinking to no less than 12px. It needs about 13.5× its font size in width. -->
-      <p class="text-[length:clamp(0.75rem,7.2cqi,0.875rem)] text-balance font-serif font-bold text-lime-600 mb-2 mt-4">Hello from Cambridge, MA!</p>
+      <p class="text-[length:clamp(0.75rem,7.2cqi,0.875rem)] text-balance font-serif font-bold text-lime-700 mb-2 mt-4">Hello from Cambridge, MA!</p>
 
       <div class="shrink-0">
         <SocialGallery photos={data.socialPhotos} />

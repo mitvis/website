@@ -91,14 +91,6 @@
   let themes = $state(data.themes);
   let shuffled = $state(false);
 
-  function gotoPub(pub: (typeof data.work)[number]) {
-    if (isVideo(pub)) {
-      window.location.href = `https://youtu.be/${pub.youtube}`;
-    } else {
-      goto(`/pubs/${pub.slug}`);
-    }
-  }
-
   function parseHash() {
     filters.themes = [];
     filters.tags = [];
@@ -195,7 +187,7 @@
     {#if query || filters.themes.length || filters.tags.length || filters.types.length}
       <p class="text-xs text-stone-700 italic">
         Showing {pubs.length} of {data.work.length} items
-        <button onclick={clearFilters} class="text-xs text-stone-400 cursor-pointer">(Clear)</button>
+        <button onclick={clearFilters} class="text-xs text-muted cursor-pointer">(Clear)</button>
       </p>
     {/if}
   </div>
@@ -206,10 +198,10 @@
 
       <div class="transition-opacity duration-300 {shuffled ? 'opacity-100' : 'opacity-0'} shuffle-fade">
       {#each themes as theme (theme.key)}
-        <button onclick={() => toggleFilter('themes', theme.key)} 
+        <button onclick={() => toggleFilter('themes', theme.key)} aria-pressed={filters.themes.includes(theme.key)} 
           class="block w-auto text-xs text-stone-700 text-left cursor-pointer rounded-xl border-1 {filters.themes.includes(theme.key) ? 'bg-lime-100 border-lime-600/50' : 'bg-white border-stone-200'} hover:bg-stone-200/75 hover:border-stone-300 px-2 py-1 mr-2 mb-1 transition-all duration-200">
           {theme.name} 
-          <span class="text-stone-400">({counts[theme.key]})</span>
+          <span class="text-muted">({counts[theme.key]})</span>
         </button>
       {/each}
       </div>
@@ -219,10 +211,10 @@
       <h4 class="text-sm font-bold text-stone-700 mb-1">Tags</h4>
 
       {#each data.tags as tag (tag)}
-        <button onclick={() => toggleFilter('tags', tag)} 
+        <button onclick={() => toggleFilter('tags', tag)} aria-pressed={filters.tags.includes(tag)} 
           class="inline-block text-xs text-stone-700 text-left capitalize cursor-pointer rounded-xl border-1 {filters.tags.includes(tag) ? 'bg-lime-100 border-lime-600/50' : 'bg-white border-stone-200'} hover:bg-stone-200/75 hover:border-stone-300 px-2 py-1 mr-2 mb-1 transition-all duration-200">
           {tag}
-          <span class="text-stone-400">({counts[tag]})</span>
+          <span class="text-muted">({counts[tag]})</span>
         </button>
       {/each}
     </div>
@@ -274,15 +266,18 @@
                 {/snippet}
               </Youtube>
             {:else}
-              <a href={`/pubs/${pub.slug}`}>
+              <!-- Repeats the title's link, so only the mouse needs it -->
+              <a href={`/pubs/${pub.slug}`} tabindex="-1" aria-hidden="true">
                 <img src={`/imgs/thumbs/${pub.slug}.png`} 
                 alt={pub.fullTitle} loading="lazy" class="w-full h-auto" />
               </a>
             {/if}
           </div>
         {/if}
-        <div class="group" role="button" tabindex="0" onclick={() => gotoPub(pub)} onkeydown={(e) => e.key === 'Enter' || e.key === ' ' ? gotoPub(pub) : null}>
-          <a href={isVideo(pub) ? `https://youtu.be/${pub.youtube}` : `/pubs/${pub.slug}`} onclick={(e) => e.stopPropagation()} class="block">
+        <!-- The title's link stretches over the text (after:inset-0), so all of it is clickable but
+             keyboards and screen readers get one link. Other links sit above it with z-1. -->
+        <div class="group relative">
+          <a href={isVideo(pub) ? `https://youtu.be/${pub.youtube}` : `/pubs/${pub.slug}`} class="block after:absolute after:inset-0">
             <h4 class="text-md font-bold {pub.award ? 'text-violet-800' : 'text-amber-700'}">
               {#if pub.award}
                 <i class="fas fa-award mr-1"></i>
@@ -293,7 +288,7 @@
             </h4>
           </a>
           {#if pub.subtitle}
-            <p class="text-sm {pub.award ? 'text-violet-600' : 'text-amber-600'} font-semibold">
+            <p class="text-sm {pub.award ? 'text-violet-600' : 'text-amber-700'} font-semibold">
               {pub.subtitle}
             </p>
           {/if}
@@ -305,7 +300,7 @@
           </p>
 
 
-          <p class="text-xs text-stone-400 mb-2">
+          <p class="text-xs text-muted mb-2">
             {#if isVideo(pub)}
               {pub.venue}, {new Date(pub.date).toLocaleString('en-US', { month: 'short' })} {pub.year}
             {:else}
@@ -314,13 +309,13 @@
           </p>
 
           {#if !isVideo(pub)}
-            <p>
-              <a href={`/pubs/${pub.slug}.pdf`} onclick={(e) => e.stopPropagation()} data-sveltekit-reload class="text-md text-stone-400 {pub.award ? 'hover:text-violet-800' : 'hover:text-amber-700'} mr-2" aria-label="PDF Paper">
+            <p class="relative z-1 w-fit">
+              <a href={`/pubs/${pub.slug}.pdf`} data-sveltekit-reload class="text-md text-muted {pub.award ? 'hover:text-violet-800' : 'hover:text-amber-700'} mr-2" aria-label="PDF Paper">
                 <i class="far fa-file-pdf"></i> 
               </a>
 
               {#each pub.materials || [] as material, i (i)}
-                <a href={material.url} onclick={(e) => e.stopPropagation()} class="text-md text-stone-400 {pub.award ? 'hover:text-violet-800' : 'hover:text-amber-700'} mr-2" aria-label={material.name}>
+                <a href={material.url} class="text-md text-muted {pub.award ? 'hover:text-violet-800' : 'hover:text-amber-700'} mr-2" aria-label={material.name}>
                   <i class="fas fa-{material.type}"></i> 
                 </a>
               {/each}

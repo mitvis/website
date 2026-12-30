@@ -43,9 +43,9 @@
     </a>
 
     <nav class="text-zinc-700 transition-all duration-300 {isScrolled ? 'md:mt-1' : 'md:mt-5'}">
-      <a href="/" class={path === '/' ? current : 'hover:text-zinc-400'}>Home</a>
+      <a href="/" class={path === '/' ? current : 'hover:text-zinc-500'}>Home</a>
       <span>&middot;</span>
-      <a href="/research" class={onWork ? '' : 'hover:text-zinc-400'}>
+      <a href="/research" class={onWork ? '' : 'hover:text-zinc-500'}>
         <span class={onWork ? current : ''}>Papers</span><span class={onWork && !papersOnly ? current : ''}>&nbsp;+ Talks</span>
       </a>
     </nav>
