@@ -1,0 +1,1 @@
+import{U as e}from"./C-Tq9xA9.js";var t=e({papersOnly:!1});export{t};
