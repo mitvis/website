@@ -7,6 +7,7 @@ authors:
 venue: mit-genai
 date: 2024-03-29
 doi: 10.21428/e4baedd9.2d7598a2
+external_url: https://doi.org/10.21428/e4baedd9.2d7598a2
 themes:
   - sociocultural-design
   - convivial-interaction

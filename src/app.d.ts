@@ -82,11 +82,12 @@ declare global {
 		// Required fields
 		title: string;
 		authors: Author[];
-		venue: string; // Key to venues.json
+		venue?: string; // Key to venues.json; only a preprint can leave it out
 		date: string; // ISO date string
 		
 		// Optional fields
 		doi?: string;
+		external_url?: string; // Where to read the paper, if we don't host its PDF
 		themes?: string[]; // Array of theme keys
 		tags?: string[]; // Array of tag strings
 		teaser?: string; // Caption for teaser figure
@@ -121,8 +122,8 @@ declare global {
 		fullTitle: string;
 		subtitle: string;
 		year: number;
-		venueKey: string;
-		venue: Venue;
+		venueKey?: string;
+		venue?: Venue;
 		authors: (Author & Partial<Member>)[];
 		video?: string; // Video to show on listing
 		award?: string[]; // Normalized list of awards (undefined if none)
