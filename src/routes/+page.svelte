@@ -1,12 +1,11 @@
 <script lang="ts">
   import _ from 'lodash';
   import { onMount } from 'svelte';
-  import { prefersReducedMotion } from 'svelte/motion';
   import type { PageProps } from './$types';
   import { shuffleThemes } from '#lib';
   import SocialGallery from '#lib/components/SocialGallery.svelte';
+  import ThemeVideo from '#lib/components/ThemeVideo.svelte';
   import { fadeEdges } from '#lib/fade-edges.js';
-  import { playWhenVisible } from '#lib/play-when-visible.js';
 
   let { data }: PageProps = $props();
 
@@ -84,14 +83,7 @@
           </a>
           <p class="prose prose-sm prose-stone-700 prose-a:font-normal prose-a:italic prose-a:no-underline prose-a:hover:underline mb-2">{@html theme.desc}</p>
 
-          <a href={theme.video_url} aria-label={theme.video_title}>
-            <!-- Phones show the video at about 155px wide, so they get a 480px-wide encode -->
-            <video muted loop playsinline preload="none" poster={`/videos/themes/${theme.key}.webp`}
-              {@attach playWhenVisible(!prefersReducedMotion.current)} class="w-full h-auto rounded-md border-1 border-zinc-200">
-              <source src={`/videos/themes/${theme.key}-480w.mp4`} type="video/mp4" media="(max-width: 767px)">
-              <source src={`/videos/themes/${theme.key}.mp4`} type="video/mp4">
-            </video>
-          </a>
+          <ThemeVideo name={theme.key} href={theme.video_url} title={theme.video_title} />
         </div>
 
         <div class="w-1/2 my-1">
